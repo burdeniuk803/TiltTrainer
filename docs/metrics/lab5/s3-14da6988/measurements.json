@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-28",
+  "elf_sha256": "14da69886bffc127916b1bcd9b8b246475b9aff5487c4b7c09cf5b025f3ce86f",
+  "hex_sha256": "5b5db12ddd73f76d2229de70a7d6f7d80038f7994e376beb57f49ad119a0f7cc",
+  "build": "0bd0329c23932bd8",
+  "port_baud": 115200,
+  "kernel_tick_hz": 1000,
+  "target_mcu_ms": 250000,
+  "uart_sha256": "34ae8b083a32bceada1844796db3996d2339e5be8939c26432f36d884c06eb44",
+  "capture_sha256": "829cb5d58b3b3fe1b83aac2445f97bfeb71d504925bbe9c7b5e26a1102e00a27",
+  "fixture_sha256": "7b349b2af62fdc1b84e9d2f2bb2dd159fe280a2aa9efbe6b8915f1dab59e4c0c",
+  "data": {
+    "uart_replay_matches": true,
+    "result": {
+      "valid_interval": true,
+      "target_mcu_ms": 250000,
+      "mcu_interval_ms": 255000,
+      "loaded_interval_ms": 250000,
+      "loaded_start_mcu_ms": 5217,
+      "target_reached_mcu_ms": 255217,
+      "work_confirmed": true,
+      "first_mcu_ms": 217,
+      "last_mcu_ms": 255217,
+      "max_data_gap_ms": 202,
+      "data_count_through_stop": 1276,
+      "boot_count": 1,
+      "store_errors": 27,
+      "issues": [],
+      "finish_reason": "MCU_target_reached",
+      "host_elapsed_s": 261.74001266700003,
+      "host_guard_s": 420,
+      "host_time_is_not_MCU_time": true,
+      "uart_sha256": "34ae8b083a32bceada1844796db3996d2339e5be8939c26432f36d884c06eb44"
+    },
+    "periodic": {
+      "MPU_MARK": {
+        "rises": 12530,
+        "interval_ms": {
+          "n": 12529,
+          "min": 18.371249999996508,
+          "mean": 19.999668016202413,
+          "max": 21.639825000005658,
+          "p99": 20.111100000009174
+        },
+        "max_abs_jitter_ms": 1.6398250000056578
+      },
+      "ADC_MARK": {
+        "rises": 2506,
+        "interval_ms": {
+          "n": 2505,
+          "min": 98.31302500001038,
+          "mean": 99.99834989021956,
+          "max": 101.64602499999455,
+          "p99": 100.1119250000338
+        },
+        "max_abs_jitter_ms": 1.6869749999896158
+      }
+    },
+    "base_pairs_vcd_ms": {
+      "n": 49,
+      "min": 29.591600000000003,
+      "mean": 35.774044897959186,
+      "max": 42.1941,
+      "p99": 42.1941
+    },
+    "base_work_overlap_vcd_ms": {
+      "n": 33,
+      "min": 29.591600000000003,
+      "mean": 35.52005909090909,
+      "max": 41.307275000000004,
+      "p99": 41.307275000000004
+    },
+    "complete_work_pulse_width_ms": {
+      "n": 148,
+      "min": 118.61412500000006,
+      "mean": 951.5832942567574,
+      "max": 116031.38494999999,
+      "p99": 7200.851374999998
+    },
+    "io_max_counters": {
+      "rx_overflow": 0,
+      "rx_overrun": 0,
+      "line_overflow": 0,
+      "tx_drop": 3,
+      "tx_peak": 1136,
+      "commands": 253
+    },
+    "wire_command_ACK_first_byte_us": {
+      "n": 253,
+      "min": 4846.85,
+      "avg": 395845.762743083,
+      "max": 1004980.75,
+      "p99": 615395.45
+    },
+    "wire_DATA_interval_loaded_ms": {
+      "n": 1250,
+      "min": 7.964974999980768,
+      "mean": 200.48011309999998,
+      "max": 967.5523000000103,
+      "p99": 618.8877999999968
+    },
+    "S3_required_coverage": true
+  }
+}
