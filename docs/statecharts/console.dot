@@ -1,1 +1,15 @@
-digraph trainer { graph [rankdir=LR, bgcolor="white", pad=.14, nodesep=.28, ranksep=.5]; node [shape=box, fontname="Arial", fontsize=12, style="rounded,filled", fillcolor="#edf4f6", color="#34586a"]; edge [fontname="Arial",fontsize=10,color="#35566b"]; start [label="", shape=point]; start -> idle; subgraph cluster_common {label="operational · RX, розбір команд";idle;sending;} idle -> sending [label="LOG або PULSE: є дані TX"]; sending -> idle [label="PULSE, TC і порожнє кільце"]; sending -> sending [style=dashed,label="PULSE, TC: наступний відрізок"];}
+digraph Console {
+  graph [rankdir=TB, bgcolor="white", pad=.12, nodesep=.16, ranksep=.46];
+  node [shape=box, fontname="Arial", fontsize=12, style="rounded,filled", fillcolor="#edf4f6", color="#34586a"];
+  edge [fontname="Arial", fontsize=10, color="#35566b"];
+  start [label="", shape=point];
+  subgraph cluster_owner {
+    label="operational · власник UART";
+    idle [label="idle"];
+    sending [label="sending"];
+  }
+  start -> idle;
+  idle -> sending [label="LOG або сигнал обслуговування:\nкільце має байти"];
+  sending -> idle [label="Передано до TDR увесь сегмент;\nкільце порожнє"];
+  sending -> sending [style=dashed,label="PULSE або UART_DONE:\nзвільнити завершений сегмент,\nрозпочати наступний"];
+}
