@@ -28,6 +28,19 @@ static bool append(char const *line) {
         peak = used();
     return true;
 }
+/* Called only by the Console AO during a command or status dispatch. */
+void console_reply(char const *format, ...) {
+    char line[160];
+    va_list args;
+    va_start(args, format);
+    int count = tt_wire_format(line, sizeof line, format, args);
+    va_end(args);
+    if (count < 0 || (unsigned)count >= sizeof line) {
+        ++dropped;
+        return;
+    }
+    append(line);
+}
 static bool transmit(void) {
     if (head == tail)
         return false;
@@ -57,7 +70,7 @@ static bool argument(char const *prefix, unsigned max, unsigned *out) {
 static void parse(void) {
     unsigned n;
     ++commands;
-    app_log("ACK n=%lu rx_us=%lu start_us=%lu resolution_us=1000 cmd=%s\r\n",
+    console_reply("ACK n=%lu rx_us=%lu start_us=%lu resolution_us=1000 cmd=%s\r\n",
             (unsigned long)commands, (unsigned long)first_byte, (unsigned long)tt_now_us(),
             command);
     if (!strcmp(command, "TASKS") || !strcmp(command, "STACK"))
@@ -66,7 +79,7 @@ static void parse(void) {
         app_pool_stats();
     else if (!strcmp(command, "STATS")) {
         app_post(TRAINER, STATUS_SIG);
-        app_log("IO rx_overflow=%lu rx_overrun=%lu line_overflow=%lu tx_drop=%lu tx_peak=%u "
+        console_reply("IO rx_overflow=%lu rx_overrun=%lu line_overflow=%lu tx_drop=%lu tx_peak=%u "
                 "commands=%lu\r\n",
                 (unsigned long)receiver.dropped, (unsigned long)overrun,
                 (unsigned long)invalid_lines, (unsigned long)(dropped + lost_lines), peak,
@@ -74,7 +87,7 @@ static void parse(void) {
         app_post(STORE, FLASH_SIG);
         app_post(CONSOLE, STATS_SIG);
     } else if (!strcmp(command, "CLOCK")) {
-        app_log(
+        console_reply(
             "CLOCK now_us=%lu app_ms=%lu hal_ms=%lu resolution_us=1000 masked_ticks=UNKNOWN\r\n",
             (unsigned long)tt_now_us(), (unsigned long)tt_millis(), (unsigned long)HAL_GetTick());
     } else if (!strcmp(command, "FLASH"))
@@ -97,12 +110,12 @@ static void parse(void) {
         app_number(TRAINER, QUIET_SIG, n);
     else if (argument("WORK ", 50000, &n)) {
         app_number(STORE, WORK_SIG, n);
-        app_log("WORK requested_us=%u resolution_us=1000\r\n", n);
+        console_reply("WORK requested_us=%u resolution_us=1000\r\n", n);
     } else if (!strcmp(command, "HELP"))
-        app_log("HELP STATS CLOCK FLASH SAVE LAST CHECK DUMP FAULT RESET PERIOD 1..100 WORK "
+        console_reply("HELP STATS CLOCK FLASH SAVE LAST CHECK DUMP FAULT RESET PERIOD 1..100 WORK "
                 "0..50000 QUIET 0|1 TASKS STACK QSTAT\r\n");
     else
-        app_log("ERROR unknown_command\r\n");
+        console_reply("ERROR unknown_command\r\n");
 }
 static void service_rx(void) {
     uint32_t losses = receiver.dropped + overrun;
@@ -181,7 +194,7 @@ static QState operational(TimedActor *const me, QEvt const *const e) {
         service_rx();
         return Q_HANDLED();
     case STATS_SIG:
-        app_log("STATS_END t_us=%lu build=%s\r\n", (unsigned long)tt_now_us(), TT_BUILD_ID);
+        console_reply("STATS_END t_us=%lu build=%s\r\n", (unsigned long)tt_now_us(), TT_BUILD_ID);
         return Q_HANDLED();
     }
     return Q_SUPER(&QHsm_top);

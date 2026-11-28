@@ -54,13 +54,13 @@ void app_task_stats(void) {
     uint32_t total = 0;
     unsigned n = uxTaskGetSystemState(tasks, Q_DIM(tasks), &total);
     for (unsigned i = 0; i < n; ++i) {
-        app_log("TASK name=%s runtime_ms=%lu total_ms=%lu free_min_words=%u priority=%u\r\n",
+        console_reply("TASK name=%s runtime_ms=%lu total_ms=%lu free_min_words=%u priority=%u\r\n",
                 tasks[i].pcTaskName, (unsigned long)tasks[i].ulRunTimeCounter, (unsigned long)total,
                 (unsigned)tasks[i].usStackHighWaterMark, (unsigned)tasks[i].uxCurrentPriority);
     }
 }
 void app_pool_stats(void) {
-    app_log("QSTAT Store=%u/%u Console=%u/%u Trainer=%u/%u Motion=%u/%u pool_sample=%u "
+    console_reply("QSTAT Store=%u/%u Console=%u/%u Trainer=%u/%u Motion=%u/%u pool_sample=%u "
             "pool_line=%u lost_lines=%lu msp=%u\r\n",
             peaks[STORE], queue_sizes[STORE], peaks[CONSOLE], queue_sizes[CONSOLE], peaks[TRAINER],
             queue_sizes[TRAINER], peaks[MOTION], queue_sizes[MOTION], QF_getPoolMin(1),
