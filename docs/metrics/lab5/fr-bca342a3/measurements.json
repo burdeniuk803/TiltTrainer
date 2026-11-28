@@ -1,0 +1,623 @@
+{
+  "sha256": {
+    "stand/firmware.elf": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+    "stand/capture.vcd": "1fa356158aa0b92dbc658e77e5ed59b67d5ce0856a48008f3d6bc2a97941c87e",
+    "data/uart.raw": "66b88ed5248eaa4f9c658851f9cd4dc8b0921d6ced903be00fb6c773ba2ecc1d"
+  },
+  "build": "ad1456adcd0867c8",
+  "case": "FR",
+  "wire_bytes": 62995,
+  "uart_bytes": 60538,
+  "identical_prefix": 60538,
+  "complete_uart_match": true,
+  "last_edges_ms": {
+    "BASE_ACCEPT": 80044.1108,
+    "UART_RX": 115252.844075,
+    "BASE": 80160.0,
+    "ADC_MARK": 123623.93435,
+    "LED": 104163.19255,
+    "MPU_MARK": 123641.982325,
+    "STORE": 110184.5219
+  },
+  "data_rows": 618,
+  "base_pairs_ms_ms_us": [
+    [
+      3010.0,
+      3040.4648,
+      30464.799999999814
+    ],
+    [
+      7010.0,
+      7040.381475,
+      30381.474999999627
+    ],
+    [
+      12010.0,
+      12040.22125,
+      30221.25
+    ],
+    [
+      30010.0,
+      30040.8463,
+      30846.300000000745
+    ],
+    [
+      42010.0,
+      42040.59705,
+      30597.04999999702
+    ],
+    [
+      60010.0,
+      60040.22125,
+      30221.25
+    ],
+    [
+      62010.0,
+      62040.1795,
+      30179.5
+    ],
+    [
+      80010.0,
+      80043.23915,
+      33239.15000000596
+    ]
+  ],
+  "button_latency_us": {
+    "n": 8,
+    "min": 30179.5,
+    "mean": 30768.846875000396,
+    "max": 33239.15000000596,
+    "p99": 33239.15000000596
+  },
+  "fatal": [],
+  "FR": {
+    "axis_cases": [
+      {
+        "axis": "X",
+        "input_deg": 0,
+        "window_ms": [
+          16100,
+          16900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0,
+          "p99": 0.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": 10,
+        "window_ms": [
+          18100,
+          18900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 10.0,
+          "mean": 10.0,
+          "max": 10.0,
+          "p99": 10.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": -10,
+        "window_ms": [
+          20100,
+          20900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 10.0,
+          "mean": 10.0,
+          "max": 10.0,
+          "p99": 10.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": 30,
+        "window_ms": [
+          22100,
+          22900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 30.0,
+          "mean": 30.0,
+          "max": 30.0,
+          "p99": 30.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": -30,
+        "window_ms": [
+          24100,
+          24900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 30.0,
+          "mean": 30.0,
+          "max": 30.0,
+          "p99": 30.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": 60,
+        "window_ms": [
+          26100,
+          26900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 60.0,
+          "mean": 60.0,
+          "max": 60.0,
+          "p99": 60.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "X",
+        "input_deg": -60,
+        "window_ms": [
+          28100,
+          28900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 60.0,
+          "mean": 60.0,
+          "max": 60.0,
+          "p99": 60.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": 0,
+        "window_ms": [
+          91100,
+          91900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 0.0,
+          "mean": 0.0,
+          "max": 0.0,
+          "p99": 0.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": 10,
+        "window_ms": [
+          93100,
+          93900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 10.0,
+          "mean": 10.0,
+          "max": 10.0,
+          "p99": 10.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": -10,
+        "window_ms": [
+          95100,
+          95900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 10.0,
+          "mean": 10.0,
+          "max": 10.0,
+          "p99": 10.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": 30,
+        "window_ms": [
+          97100,
+          97900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 30.0,
+          "mean": 30.0,
+          "max": 30.0,
+          "p99": 30.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": -30,
+        "window_ms": [
+          99100,
+          99900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 30.0,
+          "mean": 30.0,
+          "max": 30.0,
+          "p99": 30.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": 60,
+        "window_ms": [
+          101100,
+          101900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 60.0,
+          "mean": 60.0,
+          "max": 60.0,
+          "p99": 60.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      },
+      {
+        "axis": "Y",
+        "input_deg": -60,
+        "window_ms": [
+          103100,
+          103900
+        ],
+        "angle_deg": {
+          "n": 4,
+          "min": 60.0,
+          "mean": 60.0,
+          "max": 60.0,
+          "p99": 60.0
+        },
+        "max_abs_error_from_magnitude_deg": 0.0
+      }
+    ],
+    "ADC_cases": [
+      {
+        "input_code": 0,
+        "observed_ADC": [
+          0
+        ],
+        "limit_deg": [
+          "5.0"
+        ]
+      },
+      {
+        "input_code": 1024,
+        "observed_ADC": [
+          1024
+        ],
+        "limit_deg": [
+          "15.0"
+        ]
+      },
+      {
+        "input_code": 2048,
+        "observed_ADC": [
+          2048
+        ],
+        "limit_deg": [
+          "25.0"
+        ]
+      },
+      {
+        "input_code": 3072,
+        "observed_ADC": [
+          3072
+        ],
+        "limit_deg": [
+          "35.0"
+        ]
+      },
+      {
+        "input_code": 4095,
+        "observed_ADC": [
+          4095
+        ],
+        "limit_deg": [
+          "45.0"
+        ]
+      }
+    ],
+    "short_press_acceptances": 0,
+    "hold_acceptances": 1,
+    "commands_during_training": [
+      {
+        "kind": "send",
+        "command": "SAVE",
+        "mcu_observed_ms": 36017,
+        "host_monotonic": 36.832145625
+      },
+      {
+        "kind": "send",
+        "command": "SAVE",
+        "mcu_observed_ms": 110017,
+        "host_monotonic": 110.873212458
+      },
+      {
+        "kind": "send",
+        "command": "LAST",
+        "mcu_observed_ms": 110017,
+        "host_monotonic": 110.873238875
+      },
+      {
+        "kind": "send",
+        "command": "CHECK",
+        "mcu_observed_ms": 110017,
+        "host_monotonic": 110.87325875
+      },
+      {
+        "kind": "send",
+        "command": "DUMP",
+        "mcu_observed_ms": 110017,
+        "host_monotonic": 110.873281875
+      }
+    ],
+    "product_event_counts": {
+      "MODE": 5,
+      "CAL_START": 8,
+      "CAL_OK": 5,
+      "POSITION": 6,
+      "CAL_REJECT": 3
+    },
+    "combined": {
+      "window_ms": [
+        15010.0,
+        75010.0
+      ],
+      "reached_end": true,
+      "MPU_count": 3000,
+      "ADC_count": 600,
+      "DATA_count": 300,
+      "MPU_interval_ms": {
+        "n": 2999,
+        "min": 18.973299999997835,
+        "mean": 19.999272649216405,
+        "max": 21.000800000001618,
+        "p99": 20.998075000003155
+      },
+      "DATA_interval_ms": {
+        "n": 299,
+        "min": 199.44334999999774,
+        "mean": 199.99583586956518,
+        "max": 201.03282500000205,
+        "p99": 200.04682499999763
+      }
+    },
+    "ADC_latency_ms": [
+      217.78872499999852,
+      217.77479999999923,
+      217.73389999999927,
+      217.69147499999963,
+      217.64979999999923
+    ],
+    "LED_disagreements": [],
+    "event_lines": [
+      {
+        "wire_start_ns": 139736125,
+        "text": "EVENT t_us=122000 t_ms=122 event=MODE mode=WAIT_BASE reason=NO_BASE valid=0"
+      },
+      {
+        "wire_start_ns": 1207778000,
+        "text": "FLASH op=0 hal=0 error=0 address=0 bad_words=0"
+      },
+      {
+        "wire_start_ns": 3046001200,
+        "text": "BUTTON edge_us=3004000 accepted_us=3035000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 3051911650,
+        "text": "EVENT t_us=3036000 t_ms=3036 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 4036682025,
+        "text": "EVENT t_us=4021000 t_ms=4021 event=CAL_OK mode=TRAINING reason=OK valid=0"
+      },
+      {
+        "wire_start_ns": 4069932875,
+        "text": "STORE t_us=4062000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 7045958125,
+        "text": "BUTTON edge_us=7004000 accepted_us=7035000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 7052556475,
+        "text": "EVENT t_us=7036000 t_ms=7036 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 8036605900,
+        "text": "EVENT t_us=8021000 t_ms=8021 event=CAL_OK mode=TRAINING reason=OK valid=0"
+      },
+      {
+        "wire_start_ns": 8060983975,
+        "text": "STORE t_us=8053000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 12045878450,
+        "text": "BUTTON edge_us=12005000 accepted_us=12035000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 12052403050,
+        "text": "EVENT t_us=12036000 t_ms=12036 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 13036638725,
+        "text": "EVENT t_us=13021000 t_ms=13021 event=CAL_OK mode=TRAINING reason=OK valid=0"
+      },
+      {
+        "wire_start_ns": 13060886750,
+        "text": "STORE t_us=13053000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 21208249075,
+        "text": "EVENT t_us=21200000 t_ms=21200 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 21241738125,
+        "text": "STORE t_us=21234000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 29168053225,
+        "text": "EVENT t_us=29160000 t_ms=29160 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 30046265950,
+        "text": "BUTTON edge_us=30005000 accepted_us=30036000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 30053077800,
+        "text": "EVENT t_us=30037000 t_ms=30037 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 31036109400,
+        "text": "EVENT t_us=31020000 t_ms=31020 event=CAL_REJECT mode=UNSTABLE reason=MOTION valid=0"
+      },
+      {
+        "wire_start_ns": 34036095200,
+        "text": "EVENT t_us=34021000 t_ms=34021 event=MODE mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 34207984225,
+        "text": "EVENT t_us=34200000 t_ms=34200 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 34241467800,
+        "text": "STORE t_us=34234000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 36088428825,
+        "text": "STORE t_us=36081000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 40147825225,
+        "text": "EVENT t_us=40140000 t_ms=40140 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 42046017425,
+        "text": "BUTTON edge_us=42005000 accepted_us=42036000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 42052827800,
+        "text": "EVENT t_us=42037000 t_ms=42037 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 43036073175,
+        "text": "EVENT t_us=43021000 t_ms=43021 event=CAL_OK mode=TRAINING reason=OK valid=0"
+      },
+      {
+        "wire_start_ns": 43060261750,
+        "text": "STORE t_us=43053000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 60045668675,
+        "text": "BUTTON edge_us=60006000 accepted_us=60036000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 60051793175,
+        "text": "EVENT t_us=60037000 t_ms=60037 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 61035559925,
+        "text": "EVENT t_us=61020000 t_ms=61020 event=CAL_REJECT mode=UNSTABLE reason=MOTION valid=0"
+      },
+      {
+        "wire_start_ns": 61195024125,
+        "text": "FLASH op=1 hal=1 error=0 address=134248448 bad_words=512"
+      },
+      {
+        "wire_start_ns": 62046483750,
+        "text": "BUTTON edge_us=62006000 accepted_us=62036000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 62052607500,
+        "text": "EVENT t_us=62037000 t_ms=62037 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 62061061400,
+        "text": "EVENT t_us=62040000 t_ms=62040 event=CAL_REJECT mode=UNSTABLE reason=MOTION valid=0"
+      },
+      {
+        "wire_start_ns": 65035427925,
+        "text": "EVENT t_us=65021000 t_ms=65021 event=MODE mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 70035637525,
+        "text": "EVENT t_us=70020000 t_ms=70020 event=MODE mode=UNSTABLE reason=MOTION valid=0"
+      },
+      {
+        "wire_start_ns": 73035261750,
+        "text": "EVENT t_us=73021000 t_ms=73021 event=MODE mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 80046256000,
+        "text": "BUTTON edge_us=80006000 accepted_us=80039000 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 80052380275,
+        "text": "EVENT t_us=80040000 t_ms=80040 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0"
+      },
+      {
+        "wire_start_ns": 81035297500,
+        "text": "EVENT t_us=81021000 t_ms=81021 event=CAL_OK mode=TRAINING reason=OK valid=0"
+      },
+      {
+        "wire_start_ns": 81059470150,
+        "text": "STORE t_us=81053000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 96206710825,
+        "text": "EVENT t_us=96200000 t_ms=96200 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 96240175500,
+        "text": "STORE t_us=96234000 result=ERROR seq=0 resolution_us=1000"
+      },
+      {
+        "wire_start_ns": 104166504725,
+        "text": "EVENT t_us=104160000 t_ms=104160 event=POSITION mode=TRAINING reason=OK valid=1"
+      },
+      {
+        "wire_start_ns": 110175059750,
+        "text": "LAST found=0 seq=0 time_ms=0 base_mg=0,0,0 adc=0 peak_ddeg=0 departures=0 calibrations=0 invalid=0"
+      },
+      {
+        "wire_start_ns": 110184347300,
+        "text": "CHECK valid=0 damaged=102 seq=0"
+      },
+      {
+        "wire_start_ns": 110187413000,
+        "text": "FLASH op=1 hal=0 error=0 address=134248448 bad_words=512"
+      },
+      {
+        "wire_start_ns": 110192882450,
+        "text": "STORE t_us=110181000 result=ERROR seq=0 resolution_us=1000"
+      }
+    ]
+  }
+}
