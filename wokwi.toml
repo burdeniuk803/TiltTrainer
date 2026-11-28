@@ -1,6 +1,6 @@
 [wokwi]
 version = 1
-# Buildable comparison baseline. Full RTOS product currently exceeds code flash.
-firmware = 'firmware/build-lab3-compare/firmware.hex'
-elf = 'firmware/build-lab3-compare/firmware.elf'
-rfc2217ServerPort = 48502
+firmware = 'firmware/build-product/firmware.hex'
+elf = 'firmware/build-product/firmware.elf'
+rfc2217ServerPort = 48763
+vcdFile = 'tilttrainer-demo.vcd'

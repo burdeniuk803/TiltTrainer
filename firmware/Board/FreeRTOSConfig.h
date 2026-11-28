@@ -37,13 +37,17 @@ uint32_t tt_runtime_counter(void);
 #define configSUPPORT_STATIC_ALLOCATION 1
 #define configSUPPORT_DYNAMIC_ALLOCATION 0
 #endif
-#define configUSE_MUTEXES 1
+#if TT_QP && !TT_PORT_PROBE
+void tt_queue_receive(void const *queue,unsigned waiting);
+#define traceQUEUE_RECEIVE(q) tt_queue_receive((q),(q)->uxMessagesWaiting)
+#endif
+#define configUSE_MUTEXES (!TT_QP)
 #define configUSE_RECURSIVE_MUTEXES 0
 #define configUSE_COUNTING_SEMAPHORES 0
 #define configUSE_TASK_NOTIFICATIONS 1
 #define configUSE_TIMERS 0
 #define configUSE_IDLE_HOOK 0
-#define configUSE_TICK_HOOK 0
+#define configUSE_TICK_HOOK TT_QP
 #define configUSE_TICKLESS_IDLE 0
 #define configUSE_MALLOC_FAILED_HOOK 1
 #define configCHECK_FOR_STACK_OVERFLOW TT_STACK_CHECK

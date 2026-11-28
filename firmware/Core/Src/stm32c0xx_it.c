@@ -183,5 +183,12 @@ void EXTI4_15_IRQHandler(void)
 extern UART_HandleTypeDef huart2;
 extern void tt_uart_rx_irq(void);
 extern void tt_base_irq(void);
-void USART2_IRQHandler(void) { tt_irq_enter(); tt_uart_rx_irq(); HAL_UART_IRQHandler(&huart2); tt_irq_leave(); }
+void USART2_IRQHandler(void) {
+  tt_irq_enter();
+  tt_uart_rx_irq();
+#if !TT_QP
+  HAL_UART_IRQHandler(&huart2);
+#endif
+  tt_irq_leave();
+}
 void EXTI0_1_IRQHandler(void) { tt_irq_enter(); tt_base_irq(); tt_irq_leave(); }

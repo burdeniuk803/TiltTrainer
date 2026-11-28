@@ -1,0 +1,211 @@
+#include "app.h"
+#include "build_id.h"
+#include "receiver.h"
+#include <string.h>
+TimedActor console;
+extern UART_HandleTypeDef huart2;
+static char ring[1152], command[48];
+static unsigned head, tail, inflight, peak, length;
+static volatile unsigned tx_index, tx_limit;
+static uint32_t first_byte, commands, overrun, seen_losses, invalid_lines, dropped;
+static tt_receiver receiver;
+static bool discard;
+static QState idle(TimedActor *const me, QEvt const *const e);
+static QState sending(TimedActor *const me, QEvt const *const e);
+static QState operational(TimedActor *const me, QEvt const *const e);
+static QEvt const tx_done = QEVT_INITIALIZER(UART_DONE_SIG);
+static unsigned used(void) { return (head + sizeof ring - tail) % sizeof ring; }
+static bool append(char const *line) {
+    unsigned n = strlen(line);
+    if (n >= sizeof ring - used()) {
+        ++dropped;
+        return false;
+    }
+    for (unsigned i = 0; i < n; ++i) {
+        ring[head] = line[i];
+        head = (head + 1U) % sizeof ring;
+    }
+    if (used() > peak)
+        peak = used();
+    return true;
+}
+static bool transmit(void) {
+    if (head == tail)
+        return false;
+    unsigned n = head > tail ? head - tail : sizeof ring - tail;
+    inflight = n;
+    tx_index = tail;
+    tx_limit = tail + n;
+    USART2->ICR = USART_ICR_TCCF;
+    SET_BIT(USART2->CR1, USART_CR1_TXEIE_TXFNFIE);
+    return true;
+}
+static bool argument(char const *prefix, unsigned max, unsigned *out) {
+    size_t n = strlen(prefix);
+    if (strncmp(command, prefix, n) || !command[n])
+        return false;
+    unsigned v = 0;
+    for (char const *p = command + n; *p; ++p) {
+        if (*p < '0' || *p > '9' || v > max / 10U)
+            return false;
+        v = v * 10U + (unsigned)(*p - '0');
+        if (v > max)
+            return false;
+    }
+    *out = v;
+    return true;
+}
+static void parse(void) {
+    unsigned n;
+    ++commands;
+    app_log("ACK n=%lu rx_us=%lu start_us=%lu resolution_us=1000 cmd=%s\r\n",
+            (unsigned long)commands, (unsigned long)first_byte, (unsigned long)tt_now_us(),
+            command);
+    if (!strcmp(command, "TASKS") || !strcmp(command, "STACK"))
+        app_task_stats();
+    else if (!strcmp(command, "QSTAT"))
+        app_pool_stats();
+    else if (!strcmp(command, "STATS")) {
+        app_post(TRAINER, STATUS_SIG);
+        app_log("IO rx_overflow=%lu rx_overrun=%lu line_overflow=%lu tx_drop=%lu tx_peak=%u "
+                "commands=%lu\r\n",
+                (unsigned long)receiver.dropped, (unsigned long)overrun,
+                (unsigned long)invalid_lines, (unsigned long)(dropped + lost_lines), peak,
+                (unsigned long)commands);
+        app_post(STORE, FLASH_SIG);
+        app_post(CONSOLE, STATS_SIG);
+    } else if (!strcmp(command, "CLOCK")) {
+        app_log(
+            "CLOCK now_us=%lu app_ms=%lu hal_ms=%lu resolution_us=1000 masked_ticks=UNKNOWN\r\n",
+            (unsigned long)tt_now_us(), (unsigned long)tt_millis(), (unsigned long)HAL_GetTick());
+    } else if (!strcmp(command, "FLASH"))
+        app_post(STORE, FLASH_SIG);
+    else if (!strcmp(command, "SAVE"))
+        app_number(TRAINER, SAVE_SIG, 0);
+    else if (!strcmp(command, "LAST"))
+        app_post(STORE, LAST_SIG);
+    else if (!strcmp(command, "CHECK"))
+        app_post(STORE, CHECK_SIG);
+    else if (!strcmp(command, "DUMP"))
+        app_post(STORE, DUMP_SIG);
+    else if (!strcmp(command, "FAULT") || !strcmp(command, "f"))
+        app_post(MOTION, INJECT_SIG);
+    else if (!strcmp(command, "RESET") || !strcmp(command, "r"))
+        NVIC_SystemReset();
+    else if (argument("PERIOD ", 100, &n) && n)
+        app_number(TRAINER, SET_PERIOD_SIG, n);
+    else if (argument("QUIET ", 1, &n))
+        app_number(TRAINER, QUIET_SIG, n);
+    else if (argument("WORK ", 50000, &n)) {
+        app_number(STORE, WORK_SIG, n);
+        app_log("WORK requested_us=%u resolution_us=1000\r\n", n);
+    } else if (!strcmp(command, "HELP"))
+        app_log("HELP STATS CLOCK FLASH SAVE LAST CHECK DUMP FAULT RESET PERIOD 1..100 WORK "
+                "0..50000 QUIET 0|1 TASKS STACK QSTAT\r\n");
+    else
+        app_log("ERROR unknown_command\r\n");
+}
+static void service_rx(void) {
+    uint32_t losses = receiver.dropped + overrun;
+    if (losses != seen_losses) {
+        discard = true;
+        length = 0;
+        seen_losses = losses;
+    }
+    for (unsigned i = 0; i < 16; ++i) {
+        uint8_t ch;
+        uint32_t stamp;
+        if (!tt_take_byte(&receiver, &ch, &stamp))
+            return;
+        if (ch == '\r')
+            continue;
+        if (ch == '\n') {
+            if (discard) {
+                ++invalid_lines;
+                discard = false;
+            } else if (length) {
+                command[length] = 0;
+                parse();
+            }
+            length = 0;
+            return;
+        }
+        if (!length)
+            first_byte = stamp;
+        if (length >= sizeof command - 1U || ch < 32 || ch > 126)
+            discard = true;
+        if (!discard)
+            command[length++] = (char)ch;
+    }
+}
+static QState initial(TimedActor *const me, QEvt const *const e) {
+    (void)e;
+    QTimeEvt_armX(&console.timer, 1, 1);
+    return Q_TRAN(&idle);
+}
+static QState idle(TimedActor *const me, QEvt const *const e) {
+    if (e->sig == LOG_SIG) {
+        append(((LineEvent const *)e)->line);
+        if (transmit())
+            return Q_TRAN(&sending);
+        return Q_HANDLED();
+    }
+    if (e->sig == PULSE_SIG) {
+        service_rx();
+        if (transmit())
+            return Q_TRAN(&sending);
+        return Q_HANDLED();
+    }
+    return Q_SUPER(&operational);
+}
+static QState sending(TimedActor *const me, QEvt const *const e) {
+    if (e->sig == UART_DONE_SIG) {
+        tail = (tail + inflight) % sizeof ring;
+        inflight = 0;
+        if (!transmit())
+            return Q_TRAN(&idle);
+        return Q_HANDLED();
+    }
+    return Q_SUPER(&operational);
+}
+static QState operational(TimedActor *const me, QEvt const *const e) {
+    switch (e->sig) {
+    case LOG_SIG:
+        append(((LineEvent const *)e)->line);
+        return Q_HANDLED();
+    case PULSE_SIG:
+        service_rx();
+        return Q_HANDLED();
+    case STATS_SIG:
+        app_log("STATS_END t_us=%lu build=%s\r\n", (unsigned long)tt_now_us(), TT_BUILD_ID);
+        return Q_HANDLED();
+    }
+    return Q_SUPER(&QHsm_top);
+}
+void app_rx_interrupt(void) {
+    uint32_t flags = USART2->ISR;
+    if (flags & USART_ISR_ORE) {
+        ++overrun;
+        USART2->ICR = USART_ICR_ORECF;
+    }
+    if (flags & USART_ISR_RXNE_RXFNE)
+        tt_receive_byte(&receiver, (uint8_t)USART2->RDR, tt_now_us());
+    if ((flags & USART_ISR_TXE_TXFNF) && (USART2->CR1 & USART_CR1_TXEIE_TXFNFIE)) {
+        USART2->TDR = (uint8_t)ring[tx_index++];
+        if (tx_index == tx_limit) {
+            MODIFY_REG(USART2->CR1, USART_CR1_TXEIE_TXFNFIE, USART_CR1_TCIE);
+        }
+        return;
+    }
+    if ((flags & USART_ISR_TC) && (USART2->CR1 & USART_CR1_TCIE)) {
+        CLEAR_BIT(USART2->CR1, USART_CR1_TCIE);
+        USART2->ICR = USART_ICR_TCCF;
+        BaseType_t wake = pdFALSE;
+        QACTIVE_POST_FROM_ISR(actors[CONSOLE], &tx_done, &wake, NULL);
+        portYIELD_FROM_ISR(wake);
+    }
+}
+void console_ctor(void) {
+    QActive_ctor(&console.super, Q_STATE_CAST(&initial));
+    QTimeEvt_ctorX(&console.timer, &console.super, PULSE_SIG, 0);
+}

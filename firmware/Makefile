@@ -35,6 +35,9 @@ TICK_HZ ?= 1000
 OS_HEAP ?= 5504
 STACK_CHECK ?= 2
 DIAG ?= 0
+PYTHON ?= python3
+QP ?= 0
+PORT_PROBE ?= 0
 BUILD_DIR ?= build-lab4
 KERNEL = Middlewares/FreeRTOS
 
@@ -92,6 +95,17 @@ C_SOURCES += $(KERNEL)/portable/MemMang/heap_4.c
 endif
 endif
 
+ifeq ($(QP),1)
+QPC = Middlewares/qpc
+C_SOURCES := $(filter-out Board/runtime.c,$(C_SOURCES))
+ifeq ($(PORT_PROBE),1)
+C_SOURCES += Diagnostics/qp_port_probe.c
+else
+C_SOURCES += $(wildcard App/*.c)
+endif
+C_SOURCES += $(filter-out $(QPC)/src/qf/qf_actq.c,$(wildcard $(QPC)/src/qf/*.c)) $(QPC)/ports/freertos/qf_port.c
+endif
+
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32c031xx.s
@@ -139,7 +153,7 @@ AS_DEFS =
 # C defines
 WOKWI ?= 1
 C_DEFS =  \
--DTT_RTOS=$(RTOS) -DTT_TICK_HZ=$(TICK_HZ) -DTT_OS_HEAP=$(OS_HEAP) -DTT_STACK_CHECK=$(STACK_CHECK) -DTT_DIAG=$(DIAG) \
+-DTT_PORT_PROBE=$(PORT_PROBE) -DTT_QP=$(QP) -DTT_RTOS=$(RTOS) -DTT_TICK_HZ=$(TICK_HZ) -DTT_OS_HEAP=$(OS_HEAP) -DTT_STACK_CHECK=$(STACK_CHECK) -DTT_DIAG=$(DIAG) \
 -DTT_WOKWI=$(WOKWI) \
 -DUSE_HAL_DRIVER \
 -DSTM32C031xx
@@ -150,7 +164,7 @@ AS_INCLUDES =
 
 # C includes
 C_INCLUDES =  \
--IBoard -ISensors -ITrainer -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 \
+-IApp -IMiddlewares/qpc/include -IMiddlewares/qpc/ports/freertos -IBoard -ISensors -ITrainer -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 \
 -ICore/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
@@ -192,7 +206,7 @@ LDFLAGS = $(MCU) $(OPT) -fstack-usage -Wstack-usage=512 -save-temps=obj -specs=n
 # default action: build all
 .PHONY: source-id
 source-id:
-	python3 ../tools/build_id.py --wokwi $(WOKWI) --rtos $(RTOS) --tick-hz $(TICK_HZ) --build-dir $(BUILD_DIR) --diag $(DIAG) --heap $(OS_HEAP) --stack-check $(STACK_CHECK)
+	$(PYTHON) ../tools/build_id.py --wokwi $(WOKWI) --rtos $(RTOS) --tick-hz $(TICK_HZ) --build-dir $(BUILD_DIR) --diag $(DIAG) --heap $(OS_HEAP) --stack-check $(STACK_CHECK) --qp $(QP) --port-probe $(PORT_PROBE) --optimization="$(OPT)"
 all: source-id $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
 
@@ -210,7 +224,7 @@ $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 	$(CC) -c $(CFLAGS) $< -o $@
 
 Board/build_id.h: source-id
-$(BUILD_DIR)/runtime.o: Board/build_id.h
+$(BUILD_DIR)/runtime.o $(BUILD_DIR)/startup.o $(BUILD_DIR)/console.o: Board/build_id.h
 
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
