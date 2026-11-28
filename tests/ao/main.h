@@ -6,6 +6,7 @@ typedef struct {
 } BusRegisters;
 typedef struct {
     BusRegisters *Instance;
+    uint16_t XferCount;
 } I2C_HandleTypeDef;
 typedef struct {
     uint32_t BSRR;
@@ -15,6 +16,10 @@ typedef struct {
 } Counter;
 typedef unsigned HAL_StatusTypeDef;
 enum { HAL_OK, HAL_BUSY, HAL_I2C_STATE_READY, HAL_I2C_ERROR_AF = 4, HAL_I2C_ERROR_NONE = 0 };
+enum { I2C1_IRQn = 23 };
+void HAL_NVIC_SetPriority(int, unsigned, unsigned);
+void HAL_NVIC_EnableIRQ(int);
+void HAL_NVIC_DisableIRQ(int);
 extern MarkerPin *GPIOA;
 extern Counter *SysTick;
 extern uint32_t SystemCoreClock;

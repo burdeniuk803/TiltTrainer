@@ -7,7 +7,7 @@
 #include <string.h>
 extern TimedActor motion;
 static BusRegisters registers;
-I2C_HandleTypeDef hi2c1 = {&registers};
+I2C_HandleTypeDef hi2c1 = {.Instance=&registers};
 static MarkerPin marker;
 MarkerPin *GPIOA = &marker;
 static Counter counter = {.VAL = 47999, .LOAD = 47999};
@@ -16,6 +16,13 @@ uint32_t SystemCoreClock = 48000000;
 static QActive receiver;
 QActive *const actors[] = {NULL, NULL, &receiver, &motion.super};
 static uint32_t now;
+extern void I2C1_IRQHandler(void);
+static bool rx_irq, partial_read;
+void HAL_NVIC_SetPriority(int irq, unsigned prio, unsigned sub) {
+    assert(irq == I2C1_IRQn && prio == 2 && sub == 0);
+}
+void HAL_NVIC_EnableIRQ(int irq) { assert(irq == I2C1_IRQn); rx_irq = true; }
+void HAL_NVIC_DisableIRQ(int irq) { assert(irq == I2C1_IRQn); rx_irq = false; }
 static bool advance_pending, stuck, nack, busy_start;
 static unsigned resets, writes, responses, inits, hal_state, hal_error;
 static tt_io_result result;
@@ -70,6 +77,7 @@ HAL_StatusTypeDef HAL_I2C_Master_Transmit_IT(I2C_HandleTypeDef *bus, uint16_t ad
 HAL_StatusTypeDef HAL_I2C_Master_Receive_IT(I2C_HandleTypeDef *bus, uint16_t address, uint8_t *buf,
                                             uint16_t n) {
     assert(bus == &hi2c1 && address == 0xd0);
+    bus->XferCount = n;
     if (n == 1)
         *buf = id;
     else {
@@ -87,8 +95,10 @@ void HAL_I2C_DeInit(I2C_HandleTypeDef *bus) {
 void HAL_I2C_Init(I2C_HandleTypeDef *bus) { (void)bus; }
 void HAL_I2C_EV_IRQHandler(I2C_HandleTypeDef *bus) {
     (void)bus;
-    if (!stuck)
+    if (!stuck) {
+        bus->XferCount = rx_irq && partial_read ? 7 : 0;
         hal_state = HAL_I2C_STATE_READY;
+    }
 }
 void HAL_I2C_ER_IRQHandler(I2C_HandleTypeDef *bus) { (void)bus; }
 unsigned HAL_I2C_GetState(I2C_HandleTypeDef *bus) {
@@ -110,6 +120,7 @@ static void settle(void) {
         counter.VAL = (counter.VAL + 48000 - 480) % 48000;
         if (counter.VAL == 47999)
             ++now;
+        if (rx_irq) I2C1_IRQHandler();
         dispatch(ADVANCE_SIG);
     }
 }
@@ -139,6 +150,14 @@ int main(void) {
     settle();
     assert(result == TT_IO_TIMEOUT && now - t == 10);
     stuck = false;
+    dispatch(ACQUIRE_SIG);
+    settle();
+    assert(result == TT_IO_OK);
+    partial_read = true;
+    dispatch(ACQUIRE_SIG);
+    settle();
+    assert(result == TT_IO_BUS_ERROR && !rx_irq);
+    partial_read = false;
     dispatch(ACQUIRE_SIG);
     settle();
     assert(result == TT_IO_OK);
