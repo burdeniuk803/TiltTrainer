@@ -14,6 +14,7 @@
 # target
 ######################################
 TARGET = firmware
+.DEFAULT_GOAL := all
 
 
 ######################################
@@ -22,7 +23,7 @@ TARGET = firmware
 # debug build?
 DEBUG = 1
 # optimization
-OPT = -Og
+OPT = -Os -flto
 
 
 #######################################
@@ -38,6 +39,13 @@ BUILD_DIR = build
 C_SOURCES =  \
 Board/runtime.c \
 Board/i2c_bus.c \
+Board/measure.c \
+Board/flash_store.c \
+Trainer/profile.c \
+Trainer/counter.c \
+Trainer/wire.c \
+Trainer/receiver.c \
+Trainer/session.c \
 Sensors/mpu6050.c \
 Trainer/timing.c \
 Trainer/trainer.c \
@@ -134,7 +142,7 @@ C_INCLUDES =  \
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
 
-CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections
+CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections -fstack-usage -Wstack-usage=512
 
 # Project sources receive stricter diagnostics than unmodified ST sources.
 $(filter-out $(addprefix $(BUILD_DIR)/,$(notdir $(filter Drivers/%,$(C_SOURCES:.c=.o)))),$(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))): CFLAGS += -Wextra -Werror
@@ -157,10 +165,13 @@ LDSCRIPT = STM32C031C6Tx_FLASH.ld
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
-LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections
+LDFLAGS = $(MCU) -Os -flto -fstack-usage -Wstack-usage=512 -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections,--print-memory-usage
 
 # default action: build all
-all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+.PHONY: source-id
+source-id:
+	python3 ../tools/build_id.py --wokwi $(WOKWI)
+all: source-id $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
 
 #######################################
@@ -174,7 +185,10 @@ OBJECTS += $(addprefix $(BUILD_DIR)/,$(notdir $(ASM_SOURCES:.s=.o)))
 vpath %.s $(sort $(dir $(ASM_SOURCES)))
 
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR) 
-	$(CC) -c $(CFLAGS) -Wa,-a,-ad,-alms=$(BUILD_DIR)/$(notdir $(<:.c=.lst)) $< -o $@
+	$(CC) -c $(CFLAGS) $< -o $@
+
+Board/build_id.h: source-id
+$(BUILD_DIR)/runtime.o: Board/build_id.h
 
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@

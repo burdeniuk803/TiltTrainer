@@ -70,7 +70,7 @@
       "left": 340,
       "attrs": {
         "bufferSize": "5000000",
-        "channelNames": "SCL,SDA,UART_TX,BASE,ADC_MARK,LED,MPU_MARK"
+        "channelNames": "BASE_ACCEPT,UART_RX,UART_TX,BASE,ADC_MARK,LED,MPU_MARK,STORE"
       }
     }
   ],
@@ -191,13 +191,13 @@
     ],
     [
       "logic:D0",
-      "nucleo:PB8",
+      "nucleo:PB1",
       "purple",
       []
     ],
     [
       "logic:D1",
-      "nucleo:PB9",
+      "nucleo:PA3",
       "purple",
       []
     ],
@@ -228,6 +228,12 @@
     [
       "logic:D6",
       "nucleo:PA6",
+      "purple",
+      []
+    ],
+    [
+      "logic:D7",
+      "nucleo:PA7",
       "purple",
       []
     ]

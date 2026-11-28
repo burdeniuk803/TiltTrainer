@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "TiltTrainer startup",
+  "author": "TiltTrainer",
+  "steps": [
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "LAST\nCHECK\nSAVE\n"
+    },
+    {
+      "delay": "1000ms"
+    },
+    {
+      "write-serial": "RESET\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "LAST\nCHECK\nSTATS\n"
+    },
+    {
+      "delay": "1500ms"
+    }
+  ]
+}

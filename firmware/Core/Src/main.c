@@ -24,6 +24,7 @@
 
 #include <stdio.h>
 #include "runtime.h"
+#include "measure.h"
 
 /* USER CODE END Includes */
 
@@ -86,6 +87,7 @@ int main(void)
 {
   /* USER CODE BEGIN 1 */
 
+  tt_stack_paint();
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -99,6 +101,7 @@ int main(void)
 
   /* Configure the system clock */
   SystemClock_Config();
+  tt_measure_init();
 
   /* USER CODE BEGIN SysInit */
 

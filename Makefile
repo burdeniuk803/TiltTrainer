@@ -1,5 +1,5 @@
 GCOV ?= gcov
-IMAGE ?= stm32c0-wokwi-build:local
+IMAGE ?= tilttrainer-lab3-build:local
 
 .PHONY: image build clean test coverage sanitize test-linux coverage-linux
 

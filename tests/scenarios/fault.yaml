@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "name": "TiltTrainer fault",
+  "author": "TiltTrainer",
+  "steps": [
+    {
+      "delay": "500ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "80ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "FAULT\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1000ms"
+    }
+  ]
+}

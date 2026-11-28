@@ -1,11 +1,11 @@
-FROM ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+FROM ubuntu:24.04@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
 
 ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     make gcc libc6-dev python3 \
-    gcc-arm-none-eabi=15:10.3-2021.07-4 \
-    binutils-arm-none-eabi=2.38-3ubuntu1+15build1 \
-    libnewlib-arm-none-eabi=3.3.0-1.3 \
+    gcc-arm-none-eabi=15:13.2.rel1-2 \
+    binutils-arm-none-eabi=2.42-1ubuntu1+23 \
+    libnewlib-arm-none-eabi=4.4.0.20231231-2 \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 

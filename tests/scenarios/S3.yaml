@@ -1,0 +1,828 @@
+{
+  "version": 1,
+  "name": "TiltTrainer S3",
+  "author": "TiltTrainer",
+  "steps": [
+    {
+      "delay": "500ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "80ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 20000\n"
+    },
+    {
+      "delay": "200ms"
+    },
+    {
+      "delay": "7ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "11ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "6ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "1ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "18ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "10ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "9ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "10ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "9ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "2ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "16ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "12ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "7ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "3ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "4ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "14ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "1ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "14ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "8ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "1ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "10ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "16ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "8ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "16ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "7ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "3ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "8ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "8ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "7ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "delay": "12ms"
+    },
+    {
+      "write-serial": "SAVE\nDUMP\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\nLAST\n\n"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "110ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "2000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "2000ms"
+    }
+  ]
+}

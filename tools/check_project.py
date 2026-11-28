@@ -4,7 +4,7 @@ import json
 import pathlib
 import re
 root = pathlib.Path(__file__).resolve().parents[1]
-allowed = {'stddef.h','stdint.h','stdbool.h','string.h','math.h','timing.h','trainer.h','mpu6050.h'}
+allowed = {'stddef.h','stdint.h','stdbool.h','string.h','math.h','timing.h','trainer.h','mpu6050.h','session.h','profile.h','wire.h','stdarg.h','receiver.h','counter.h'}
 for directory in ('Sensors','Trainer'):
     for path in (root/'firmware'/directory).glob('*.[ch]'):
         for include in re.findall(r'#\s*include\s*[<"]([^>"]+)',path.read_text()):
@@ -14,7 +14,7 @@ diagram = json.loads((root/'diagram.json').read_text())
 edges = {frozenset(edge[:2]) for edge in diagram['connections']}
 required = [('imu:SCL','nucleo:PB8'),('imu:SDA','nucleo:PB9'),('limit:SIG','nucleo:PA0'),('base:1.l','nucleo:PB0'),('base:2.l','nucleo:GND.1')]
 required += [(device+':VCC','nucleo:3V3.1') for device in ('imu','limit')]
-required += [(f'logic:D{i}','nucleo:'+pin) for i,pin in enumerate(['PB8','PB9','PA2','PB0','PA4','PA5','PA6'])]
+required += [(f'logic:D{i}','nucleo:'+pin) for i,pin in enumerate(['PB1','PA3','PA2','PB0','PA4','PA5','PA6','PA7'])]
 for edge in required:
     assert frozenset(edge) in edges, f'missing wire {edge}'
 ioc = (root/'firmware/firmware.ioc').read_text()

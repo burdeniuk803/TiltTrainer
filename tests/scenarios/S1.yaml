@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "TiltTrainer S1",
+  "author": "TiltTrainer",
+  "steps": [
+    {
+      "delay": "120000ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1000ms"
+    }
+  ]
+}

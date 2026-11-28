@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "name": "TiltTrainer sweep",
+  "author": "TiltTrainer",
+  "steps": [
+    {
+      "delay": "500ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 1
+      }
+    },
+    {
+      "delay": "80ms"
+    },
+    {
+      "set-control": {
+        "part-id": "base",
+        "name": "pressed",
+        "value": 0
+      }
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 0\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 1000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 5000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 10000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 20000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 30000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    },
+    {
+      "write-serial": "WORK 50000\n"
+    },
+    {
+      "delay": "60000ms"
+    },
+    {
+      "write-serial": "\nWORK 0\n"
+    },
+    {
+      "delay": "500ms"
+    },
+    {
+      "write-serial": "STATS\n"
+    },
+    {
+      "delay": "1500ms"
+    }
+  ]
+}

@@ -37,7 +37,9 @@ Mcu.Pin13=PA0
 Mcu.Pin14=PB0
 Mcu.Pin15=PA4
 Mcu.Pin16=PA6
-Mcu.PinsNb=17
+Mcu.Pin17=PB1
+Mcu.Pin18=PA7
+Mcu.PinsNb=19
 Mcu.ThirdPartyNb=0
 Mcu.UserConstants=
 Mcu.UserName=STM32C031C6Tx
@@ -172,3 +174,11 @@ ADC1.SamplingTime-0\#ChannelRegularConversion=ADC_SAMPLINGTIME_COMMON_1
 ADC1.IPParameters=ClockPrescaler,Resolution,SamplingTimeCommon1,NbrOfConversion,Channel-0\#ChannelRegularConversion,Rank-0\#ChannelRegularConversion,SamplingTime-0\#ChannelRegularConversion
 
 NVIC.USART2_IRQn=true\:1\:0\:false\:false\:true\:true\:true\:true
+
+# Lab3 probe outputs; BASE EXTI is configured in Board/runtime.c.
+PB1.Signal=GPIO_Output
+PB1.GPIOParameters=GPIO_Label
+PB1.GPIO_Label=BASE_ACCEPT
+PA7.Signal=GPIO_Output
+PA7.GPIOParameters=GPIO_Label
+PA7.GPIO_Label=STORE_MARK

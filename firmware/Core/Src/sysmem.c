@@ -23,6 +23,9 @@
 /* Includes */
 #include <errno.h>
 #include <stdint.h>
+#include <stddef.h>
+static unsigned tt_heap_watermark;
+unsigned tt_heap_peak(void) { return tt_heap_watermark; }
 
 /**
  * Pointer to the current high watermark of the heap usage
@@ -74,6 +77,8 @@ void *_sbrk(ptrdiff_t incr)
 
   prev_heap_end = __sbrk_heap_end;
   __sbrk_heap_end += incr;
+  if((unsigned)(__sbrk_heap_end-&_end)>tt_heap_watermark)
+    tt_heap_watermark=(unsigned)(__sbrk_heap_end-&_end);
 
   return (void *)prev_heap_end;
 }

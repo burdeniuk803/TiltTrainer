@@ -20,6 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "stm32c0xx_it.h"
+#include "measure.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -127,7 +128,7 @@ void SysTick_Handler(void)
   /* USER CODE BEGIN SysTick_IRQn 0 */
 
   /* USER CODE END SysTick_IRQn 0 */
-  HAL_IncTick();
+  tt_irq_enter(); HAL_IncTick(); tt_irq_leave();
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   /* USER CODE END SysTick_IRQn 1 */
@@ -159,4 +160,7 @@ void EXTI4_15_IRQHandler(void)
 /* USER CODE END 1 */
 
 extern UART_HandleTypeDef huart2;
-void USART2_IRQHandler(void) { HAL_UART_IRQHandler(&huart2); }
+extern void tt_uart_rx_irq(void);
+extern void tt_base_irq(void);
+void USART2_IRQHandler(void) { tt_irq_enter(); tt_uart_rx_irq(); HAL_UART_IRQHandler(&huart2); tt_irq_leave(); }
+void EXTI0_1_IRQHandler(void) { tt_irq_enter(); tt_base_irq(); tt_irq_leave(); }
