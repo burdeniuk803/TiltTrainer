@@ -9,6 +9,7 @@ static unsigned head, tail, inflight, peak, length;
 static volatile unsigned tx_index, tx_limit;
 static uint32_t first_byte, commands, overrun, seen_losses, invalid_lines, dropped;
 static tt_receiver receiver;
+static QEvt const io_ready = QEVT_INITIALIZER(UART_DONE_SIG);
 static bool discard;
 static QState idle(TimedActor *const me, QEvt const *const e);
 static QState sending(TimedActor *const me, QEvt const *const e);
@@ -119,9 +120,6 @@ static void parse(void) {
         console_reply("ERROR unknown_command\r\n");
 }
 static void service_rx(void) {
-    /* This service is called once for each delivered PULSE. A stalled
-       consumer cannot replay USART status from an earlier millisecond. */
-    QTimeEvt_armX(&console.timer, 1U, 0U);
     uint32_t losses = receiver.dropped + overrun;
     if (losses != seen_losses) {
         discard = true;
@@ -166,7 +164,9 @@ static QState idle(TimedActor *const me, QEvt const *const e) {
             return Q_TRAN(&sending);
         return Q_HANDLED();
     }
-    if (e->sig == PULSE_SIG) {
+    if (e->sig == PULSE_SIG || e->sig == UART_DONE_SIG) {
+        if (e->sig == PULSE_SIG)
+            QTimeEvt_armX(&console.timer, 1U, 0U);
         service_rx();
         if (transmit())
             return Q_TRAN(&sending);
@@ -175,11 +175,13 @@ static QState idle(TimedActor *const me, QEvt const *const e) {
     return Q_SUPER(&operational);
 }
 static QState sending(TimedActor *const me, QEvt const *const e) {
-    if (e->sig == PULSE_SIG) {
+    if (e->sig == PULSE_SIG || e->sig == UART_DONE_SIG) {
+        if (e->sig == PULSE_SIG)
+            QTimeEvt_armX(&console.timer, 1U, 0U);
         service_rx();
-        /* The ISR feeds TDR. Only Console consumes the latched completion
-           flag and releases the outstanding bytes of the ring. */
-        if (tx_index != tx_limit || !(USART2->ISR & USART_ISR_TC))
+        /* Each byte has been copied into TDR before the ISR advances the index.
+           TXE gates the next write even when the shift register is still busy. */
+        if (tx_index != tx_limit)
             return Q_HANDLED();
         tail = (tail + inflight) % sizeof ring;
         inflight = 0;
@@ -194,9 +196,6 @@ static QState operational(TimedActor *const me, QEvt const *const e) {
     case LOG_SIG:
         append(((LineEvent const *)e)->line);
         return Q_HANDLED();
-    case PULSE_SIG:
-        service_rx();
-        return Q_HANDLED();
     case STATS_SIG:
         console_reply("STATS_END t_us=%lu build=%s\r\n", (unsigned long)tt_now_us(), TT_BUILD_ID);
         return Q_HANDLED();
@@ -205,12 +204,16 @@ static QState operational(TimedActor *const me, QEvt const *const e) {
 }
 void app_rx_interrupt(void) {
     uint32_t flags = USART2->ISR;
+    bool notify = false;
     if (flags & USART_ISR_ORE) {
         ++overrun;
         USART2->ICR = USART_ICR_ORECF;
     }
-    if (flags & USART_ISR_RXNE_RXFNE)
-        tt_receive_byte(&receiver, (uint8_t)USART2->RDR, tt_now_us());
+    if (flags & USART_ISR_RXNE_RXFNE) {
+        uint8_t byte = (uint8_t)USART2->RDR;
+        tt_receive_byte(&receiver, byte, tt_now_us());
+        notify = byte == '\n';
+    }
     if ((flags & USART_ISR_TXE_TXFNF) && (USART2->CR1 & USART_CR1_TXEIE_TXFNFIE)) {
         unsigned index = tx_index;
         USART2->TDR = (uint8_t)ring[index];
@@ -218,7 +221,15 @@ void app_rx_interrupt(void) {
         tx_index = index == sizeof ring ? 0U : index;
         if (tx_index == tx_limit) {
             CLEAR_BIT(USART2->CR1, USART_CR1_TXEIE_TXFNFIE);
+            notify = true;
         }
+    }
+    if (notify) {
+        BaseType_t wake = pdFALSE;
+        /* A notification is only a hint. Bytes and the completed index stay
+           visible to the periodic service if the queue is near capacity. */
+        QACTIVE_POST_X_FROM_ISR(actors[CONSOLE], &io_ready, 1U, &wake, NULL);
+        portYIELD_FROM_ISR(wake);
     }
 }
 void console_ctor(void) {
