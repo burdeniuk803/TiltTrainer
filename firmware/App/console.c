@@ -13,7 +13,6 @@ static bool discard;
 static QState idle(TimedActor *const me, QEvt const *const e);
 static QState sending(TimedActor *const me, QEvt const *const e);
 static QState operational(TimedActor *const me, QEvt const *const e);
-static QEvt const tx_done = QEVT_INITIALIZER(UART_DONE_SIG);
 static unsigned used(void) { return (head + sizeof ring - tail) % sizeof ring; }
 static bool append(char const *line) {
     unsigned n = strlen(line);
@@ -159,7 +158,12 @@ static QState idle(TimedActor *const me, QEvt const *const e) {
     return Q_SUPER(&operational);
 }
 static QState sending(TimedActor *const me, QEvt const *const e) {
-    if (e->sig == UART_DONE_SIG) {
+    if (e->sig == PULSE_SIG) {
+        service_rx();
+        /* The ISR feeds TDR. Only Console consumes the latched completion
+           flag and releases the outstanding contiguous span of the ring. */
+        if (tx_index != tx_limit || !(USART2->ISR & USART_ISR_TC))
+            return Q_HANDLED();
         tail = (tail + inflight) % sizeof ring;
         inflight = 0;
         if (!transmit())
@@ -193,16 +197,8 @@ void app_rx_interrupt(void) {
     if ((flags & USART_ISR_TXE_TXFNF) && (USART2->CR1 & USART_CR1_TXEIE_TXFNFIE)) {
         USART2->TDR = (uint8_t)ring[tx_index++];
         if (tx_index == tx_limit) {
-            MODIFY_REG(USART2->CR1, USART_CR1_TXEIE_TXFNFIE, USART_CR1_TCIE);
+            CLEAR_BIT(USART2->CR1, USART_CR1_TXEIE_TXFNFIE);
         }
-        return;
-    }
-    if ((flags & USART_ISR_TC) && (USART2->CR1 & USART_CR1_TCIE)) {
-        CLEAR_BIT(USART2->CR1, USART_CR1_TCIE);
-        USART2->ICR = USART_ICR_TCCF;
-        BaseType_t wake = pdFALSE;
-        QACTIVE_POST_FROM_ISR(actors[CONSOLE], &tx_done, &wake, NULL);
-        portYIELD_FROM_ISR(wake);
     }
 }
 void console_ctor(void) {

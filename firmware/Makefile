@@ -204,8 +204,9 @@ LIBDIR =
 LDFLAGS = $(MCU) $(OPT) -fstack-usage -Wstack-usage=512 -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections,--print-memory-usage
 
 # default action: build all
-.PHONY: source-id
-source-id:
+.PHONY: source-id refresh-source-id
+source-id: Board/build_id.h
+Board/build_id.h: refresh-source-id
 	$(PYTHON) ../tools/build_id.py --wokwi $(WOKWI) --rtos $(RTOS) --tick-hz $(TICK_HZ) --build-dir $(BUILD_DIR) --diag $(DIAG) --heap $(OS_HEAP) --stack-check $(STACK_CHECK) --qp $(QP) --port-probe $(PORT_PROBE) --optimization="$(OPT)"
 all: source-id $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
@@ -223,8 +224,7 @@ vpath %.s $(sort $(dir $(ASM_SOURCES)))
 $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR) 
 	$(CC) -c $(CFLAGS) $< -o $@
 
-Board/build_id.h: source-id
-$(BUILD_DIR)/runtime.o $(BUILD_DIR)/startup.o $(BUILD_DIR)/console.o: Board/build_id.h
+$(BUILD_DIR)/rtos_diag.o $(BUILD_DIR)/runtime.o $(BUILD_DIR)/startup.o $(BUILD_DIR)/console.o: Board/build_id.h
 
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
