@@ -118,6 +118,9 @@ static void parse(void) {
         console_reply("ERROR unknown_command\r\n");
 }
 static void service_rx(void) {
+    /* This service is called once for each delivered PULSE. A stalled
+       consumer cannot replay USART status from an earlier millisecond. */
+    QTimeEvt_armX(&console.timer, 1U, 0U);
     uint32_t losses = receiver.dropped + overrun;
     if (losses != seen_losses) {
         discard = true;
@@ -152,7 +155,7 @@ static void service_rx(void) {
 }
 static QState initial(TimedActor *const me, QEvt const *const e) {
     (void)e;
-    QTimeEvt_armX(&console.timer, 1, 1);
+    QTimeEvt_armX(&console.timer, 1U, 0U);
     return Q_TRAN(&idle);
 }
 static QState idle(TimedActor *const me, QEvt const *const e) {
