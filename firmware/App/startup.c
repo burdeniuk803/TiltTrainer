@@ -110,8 +110,16 @@ void QF_onStartup(void) {
 void tt_board_poll(void) { (void)QF_run(); }
 void QF_onCleanup(void) {}
 void Q_onError(char const *const module, int_t const id) {
-    char error[48];
-    tt_wire_print(error, sizeof error, "%s:%d", module, id);
+    char error[96];
+    if (id == 630 && actors[STORE]->eQueue && actors[MOTION]->eQueue) {
+        tt_wire_print(error, sizeof error, "%s:%d q_store=%u q_console=%u q_trainer=%u q_motion=%u",
+                      module, id, (unsigned)uxQueueMessagesWaitingFromISR(actors[STORE]->eQueue),
+                      (unsigned)uxQueueMessagesWaitingFromISR(actors[CONSOLE]->eQueue),
+                      (unsigned)uxQueueMessagesWaitingFromISR(actors[TRAINER]->eQueue),
+                      (unsigned)uxQueueMessagesWaitingFromISR(actors[MOTION]->eQueue));
+    } else {
+        tt_wire_print(error, sizeof error, "%s:%d", module, id);
+    }
     tt_fatal(error);
     for (;;) {
     }

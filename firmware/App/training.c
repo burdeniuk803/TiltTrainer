@@ -68,7 +68,7 @@ static QState initial(TimedActor *const me, QEvt const *const e) {
     (void)e;
     tt_trainer_init(&model);
     tt_button_init(&button, tt_millis());
-    QTimeEvt_armX(&training.timer, 1U, 1U);
+    QTimeEvt_armX(&training.timer, 1U, 0U);
     QTimeEvt_armX(&sample_timer, app_ticks(20), app_ticks(20));
     QTimeEvt_armX(&adc_timer, app_ticks(2), app_ticks(100));
     QTimeEvt_armX(&data_timer, app_ticks(200), app_ticks(200));
@@ -145,6 +145,9 @@ static QState common(TimedActor *const me, QEvt const *const e) {
         last_edge = ((NumberEvent const *)e)->value;
         return Q_HANDLED();
     case PULSE_SIG: {
+        /* Read the current GPIO, ADC and clock once. Historical polls cannot
+           reconstruct pin states that changed before the AO was scheduled. */
+        QTimeEvt_armX(&training.timer, 1U, 0U);
         uint32_t now = tt_millis();
         tt_trainer_tick(&model, now);
         if (tt_button_update(&button, HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0) == GPIO_PIN_RESET, now)) {
