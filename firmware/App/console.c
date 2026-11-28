@@ -44,10 +44,11 @@ void console_reply(char const *format, ...) {
 static bool transmit(void) {
     if (head == tail)
         return false;
-    unsigned n = head > tail ? head - tail : sizeof ring - tail;
-    inflight = n;
+    /* Snapshot every queued byte, including the prefix after the wrap.
+       head cannot reach tail while the ring contains outstanding data. */
+    inflight = used();
     tx_index = tail;
-    tx_limit = tail + n;
+    tx_limit = head;
     USART2->ICR = USART_ICR_TCCF;
     SET_BIT(USART2->CR1, USART_CR1_TXEIE_TXFNFIE);
     return true;
@@ -177,7 +178,7 @@ static QState sending(TimedActor *const me, QEvt const *const e) {
     if (e->sig == PULSE_SIG) {
         service_rx();
         /* The ISR feeds TDR. Only Console consumes the latched completion
-           flag and releases the outstanding contiguous span of the ring. */
+           flag and releases the outstanding bytes of the ring. */
         if (tx_index != tx_limit || !(USART2->ISR & USART_ISR_TC))
             return Q_HANDLED();
         tail = (tail + inflight) % sizeof ring;
@@ -211,7 +212,10 @@ void app_rx_interrupt(void) {
     if (flags & USART_ISR_RXNE_RXFNE)
         tt_receive_byte(&receiver, (uint8_t)USART2->RDR, tt_now_us());
     if ((flags & USART_ISR_TXE_TXFNF) && (USART2->CR1 & USART_CR1_TXEIE_TXFNFIE)) {
-        USART2->TDR = (uint8_t)ring[tx_index++];
+        unsigned index = tx_index;
+        USART2->TDR = (uint8_t)ring[index];
+        ++index;
+        tx_index = index == sizeof ring ? 0U : index;
         if (tx_index == tx_limit) {
             CLEAR_BIT(USART2->CR1, USART_CR1_TXEIE_TXFNFIE);
         }
