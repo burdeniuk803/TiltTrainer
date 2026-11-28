@@ -1,5 +1,6 @@
 #include "main.h"
 #include "rtos_support.h"
+#include "wire.h"
 #if TT_RTOS
 #include "FreeRTOS.h"
 #include "task.h"
@@ -36,7 +37,12 @@ void tt_fatal(const char *reason)
   while(!(USART2->ISR&USART_ISR_TXE_TXFNF)) {} USART2->TDR='\n';
   for(;;) {}
 }
-void tt_assert_failed(unsigned line) { (void)line; tt_fatal("assert"); }
+void tt_assert_failed(unsigned line) {
+  char reason[48];
+  tt_wire_print(reason,sizeof reason,"kernel line=%u caller=0x%08X",line,
+                (unsigned)(uintptr_t)__builtin_return_address(0));
+  tt_fatal(reason);
+}
 #if TT_RTOS
 void vApplicationMallocFailedHook(void) { tt_fatal("heap"); }
 void vApplicationStackOverflowHook(TaskHandle_t task,char *name) { (void)task; (void)name; tt_fatal("stack"); }
