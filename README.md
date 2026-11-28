@@ -1,5 +1,7 @@
 # TiltTrainer
 
+ЛР5 переносить чотири частини тренажера на активні об’єкти QP/C v8.1.6 поверх FreeRTOS V11.1.0. Перед складанням виконайте `git submodule update --init firmware/Middlewares/qpc`. Підмодуль має ліцензію GPL-3.0-or-later або комерційну ліцензію Quantum Leaps. Параметри черг і стеків, передачу відліків та оновлення журналу описано в [архітектурі активних об’єктів](docs/qp-design.md).
+
 ЛР4: збірка FreeRTOS для C031C6 займає 28 200 Б Flash коду і 11 368 Б RAM. Для CRC-журналу виділено 4096 Б Flash. У S3 задача сенсора утримала найбільший інтервал MPU на рівні 22,189 мс. У S2 UART підтвердив понад годину тренування на кожному образі. Обидва запуски дали по 41 помилці запису, а VCD охопив початкові фрагменти до заповнення буфера. [Прошивка ЛР4](docs/lab4-report.md) · [Дизайн](docs/rtos-design.md) · [Порівняння](docs/comparison.md)
 
 Тренажер відхилення від користувацького еталона. Бурденюк Дмитро Сергійович, ІО-33. Форма B, Nucleo-C031C6; середовище Ubuntu 24.04, Docker, STM32 HAL, Wokwi.
@@ -26,7 +28,7 @@ make coverage-linux
 make sanitize
 ```
 
-Штатний `wokwi.toml` завантажує FreeRTOS із `firmware/build-base-periodic`. Порівняльний суперцикл збирається командою `make build-lab3`. Оригінал ЛР3 збережено в `baselines/lab3-original.tar.gz` з описом ідентичності в `baselines/lab3-identity.json`. Рецепт і шляхи до образів FreeRTOS наведено в [описі ЛР4](docs/lab4-report.md).
+Штатний `wokwi.toml` завантажує QP/C з `firmware/build-product`. Команда `make build` використовує Docker. Для нативного ARM GCC 14.3.1 застосовано `make -C firmware all QP=1 RTOS=1 TICK_HZ=1000 STACK_CHECK=2 BUILD_DIR=build-product OPT="-Oz -flto"`. Суперцикл порівняння збережено в `baselines/lab3-comparison.tar.gz`. До розпакованого каталогу додайте файл `tools/build_id.py` з тегу `lab4` (SHA-256 `90c77027a65cb272edcd18d392aff6d8e901d4d4af9610490e3d2e8db2618a74`), потім використовуйте рецепт з його маніфесту. Оригінал ЛР3 збережено в `baselines/lab3-original.tar.gz` з описом ідентичності в `baselines/lab3-identity.json`. Рецепт і шляхи до образів FreeRTOS наведено в [описі ЛР4](docs/lab4-report.md).
 
 У VS Code запустіть `Wokwi: Start Simulator` з чинною ліцензією. На старті очікуються BOOT, FIRST, SELFTEST, READY і WAIT_BASE/valid0/NA. Натисніть BASE і дочекайтеся CAL_OK. Для повільного нахилу задайте MPU accelX 0,5 g, accelY 0 g, accelZ 0,85 g та gyro 0. Після стабілізації очікується близько 30,5°, OUTSIDE при допуску 25° і LED HIGH. Потенціометр у максимальному положенні дає 45° і WITHIN.
 
