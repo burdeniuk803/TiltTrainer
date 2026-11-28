@@ -1,7 +1,9 @@
 .DS_Store
 firmware/build/
+firmware/build-*/
 wokwi.vcd
 *.swp
 /tests/build/
 /tests/coverage/
+__pycache__/
 wokwi.vcd

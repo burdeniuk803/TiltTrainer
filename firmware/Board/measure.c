@@ -8,11 +8,19 @@ uint32_t tt_millis(void) { return HAL_GetTick(); }
 uint32_t tt_active_begin(void) { return tt_now_us(); }
 uint32_t tt_active_end(uint32_t start) { return tt_now_us() - start; }
 /* No shared IRQ accounting: nesting cannot corrupt the scheduler clock. */
-void tt_irq_enter(void) { }
-void tt_irq_leave(void) { }
+void tt_irq_enter(void) {
+#if !TT_DIAG
+  GPIOB->BSRR=GPIO_PIN_7;
+#endif
+}
+void tt_irq_leave(void) {
+#if !TT_DIAG
+  GPIOB->BSRR=(uint32_t)GPIO_PIN_7<<16;
+#endif
+}
 uint32_t tt_background_irq_us(void) { return 0; }
 extern uint8_t _estack;
-#define TT_STACK_BYTES 2048U
+#define TT_STACK_BYTES 1024U
 #define TT_PAINT 0xe7a54d39U
 void tt_stack_paint(void)
 {

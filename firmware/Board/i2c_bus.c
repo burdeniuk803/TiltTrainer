@@ -1,5 +1,10 @@
 #include "i2c_bus.h"
 #include "main.h"
+#if TT_RTOS && TT_WOKWI
+#include "FreeRTOS.h"
+#include "task.h"
+#include "rtos_support.h"
+#endif
 static tt_io_result io_status(I2C_HandleTypeDef *bus, HAL_StatusTypeDef result)
 {
   if (result == HAL_OK) return TT_IO_OK;
@@ -48,7 +53,17 @@ tt_io_result tt_bus_read(void *ctx, uint8_t address, uint8_t reg, uint8_t *data,
   if (__HAL_I2C_GET_FLAG(bus,I2C_FLAG_BUSY)) return TT_IO_TIMEOUT;
   tt_io_result result=bus_complete(bus,HAL_I2C_Master_Transmit_IT(bus,(uint16_t)(address<<1),&reg,1));
   if (result != TT_IO_OK) return result;
-  return bus_complete(bus,HAL_I2C_Master_Receive_IT(bus,(uint16_t)(address<<1),data,(uint16_t)length));
+  /* The simulated peripheral can advance RXDR while the polling task is
+     descheduled. Keep its master receive service runnable for this bounded
+     transfer. IRQs and the HAL timeout clock continue to run. */
+#if TT_RTOS && TT_WOKWI
+  if (tt_os_running) vTaskSuspendAll();
+#endif
+  result=bus_complete(bus,HAL_I2C_Master_Receive_IT(bus,(uint16_t)(address<<1),data,(uint16_t)length));
+#if TT_RTOS && TT_WOKWI
+  if (tt_os_running) (void)xTaskResumeAll();
+#endif
+  return result;
 }
 tt_io_result tt_bus_write(void *ctx, uint8_t address, uint8_t reg, uint8_t value)
 {

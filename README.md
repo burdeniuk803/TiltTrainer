@@ -1,8 +1,20 @@
 # TiltTrainer
 
-Тренажер відхилення від користувацького еталона. Бурденюк Дмитро Сергійович, ІО-33. Форма B, Nucleo-C031C6; середовище Ubuntu 24.04, Docker, STM32 HAL, Wokwi. Фізичної плати немає.
+ЛР4: збірка FreeRTOS для C031C6 займає 28 200 Б Flash коду і 11 368 Б RAM. Для CRC-журналу виділено 4096 Б Flash. У S3 задача сенсора утримала найбільший інтервал MPU на рівні 22,189 мс. У S2 UART підтвердив понад годину тренування на кожному образі. Обидва запуски дали по 41 помилці запису, а VCD охопив початкові фрагменти до заповнення буфера. [Прошивка ЛР4](docs/lab4-report.md) · [Дизайн](docs/rtos-design.md) · [Порівняння](docs/comparison.md)
+
+Тренажер відхилення від користувацького еталона. Бурденюк Дмитро Сергійович, ІО-33. Форма B, Nucleo-C031C6; середовище Ubuntu 24.04, Docker, STM32 HAL, Wokwi.
 
 ЛР 2 реалізує MPU6050/I²C, потенціометр/ADC, кнопку BASE/GPIO, числовий кут у UART і LED виходу за допуск. До калібрування кут невалідний. BASE збирає 50 нових стабільних samples; фільтр 5 векторів, допуск 5–45°, гістерезис 1°/100 мс. Motion та помилки приховують кут; після reinit потрібен новий еталон.
+
+## ЛР3
+
+ЛР3 продовжує ЛР2. Додано phase scheduler, UART-команди та CRC-журнал training summaries в internal flash. У виміряному ELF ee667d006cd1618f часові мітки мають крок 1 мс; TIM3 polling і WORK не використовуються. S1, безперервний S2 та повторний S3 описані в [доказах ЛР3](docs/metrics/lab3/README.md). У S2 зафіксовано 61 STORE ERROR; стійке зберігання не підтверджене. CPU та повні тривалості задач недоступні.
+
+- [Задачі й дедлайни](docs/tasks.md), [сценарії та baseline](docs/baseline-lab4.md).
+- [Фактичні докази й залишок](docs/metrics/lab3/README.md), [обмеження](docs/limitations.md), [проблеми ЛР3](docs/problem-journal-lab3.md).
+- [Піни probes](docs/pinout-lab3.md), [схема super loop](docs/diagrams/lab3/superloop.png).
+
+Команди ЛР3 завершуються Enter: HELP, STATS, CLOCK, FLASH, SAVE, LAST, CHECK, DUMP, FAULT, RESET, PERIOD 1..100, WORK 0..50000, QUIET 0|1. WORK задає діагностичне CPU-навантаження у мкс, не flash timing. Статистика включена завжди.
 
 ## Відтворення
 
@@ -14,11 +26,13 @@ make coverage-linux
 make sanitize
 ```
 
-Відкрити цю папку у VS Code та виконати `Wokwi: Start Simulator` з уже доступною ліцензією. `wokwi.toml` завантажує firmware/build/firmware.hex та ELF. На старті очікуються BOOT, три SELFTEST та WAIT_BASE/valid0/NA. Натиснути зовнішню BASE, зачекати CAL_OK. Для повільного нахилу задати MPU accelX0.5, accelY0, accelZ0.85g та gyro0. Після стабілізації й підтвердження очікується 30.5°, OUTSIDE при допуску≈25°, LED HIGH. Потенціометр End дає 45° і WITHIN.
+Штатний `wokwi.toml` завантажує FreeRTOS із `firmware/build-base-periodic`. Порівняльний суперцикл збирається командою `make build-lab3`. Оригінал ЛР3 збережено в `baselines/lab3-original.tar.gz` з описом ідентичності в `baselines/lab3-identity.json`. Рецепт і шляхи до образів FreeRTOS наведено в [описі ЛР4](docs/lab4-report.md).
 
-UART приймає по одній ASCII-команді з Enter: `i` читає ID, `d` читає raw14bytes, `n` перевіряє відсутній 0x69, `f` спричиняє три заплановані NACK, `r` робить reset. Дочекатися відповіді перед наступною командою. Калібрування виконує фізичний GPIO BASE, не UART.
+У VS Code запустіть `Wokwi: Start Simulator` з чинною ліцензією. На старті очікуються BOOT, FIRST, SELFTEST, READY і WAIT_BASE/valid0/NA. Натисніть BASE і дочекайтеся CAL_OK. Для повільного нахилу задайте MPU accelX 0,5 g, accelY 0 g, accelZ 0,85 g та gyro 0. Після стабілізації очікується близько 30,5°, OUTSIDE при допуску 25° і LED HIGH. Потенціометр у максимальному положенні дає 45° і WITHIN.
 
-## Докази й межі
+Історичний інтерфейс ЛР2 приймав `i`, `d`, `n`, `f`, `r` із Enter. У поточній ЛР3 використовувати `HELP` і команди з розділу вище; aliases `f`/`r` збережено. Калібрування виконує GPIO BASE.
+
+## Історичні докази й межі ЛР2
 
 Вісім host groups PASS; GCC coverage переносимих модулів≥95.42%рядків/≥86.34%гілок. Власний 169 с Wokwi запис без помилок дав max MPU 20.034825 мс. Окремі записи підтверджують похилий еталон, ADC endpoints, motion, LED, NACK/recovery та reset. Пороги й точність host math не є виміряною точністю фізичного MPU. Board transport містить адаптацію моделі Wokwi; WOKWI=0 на платі не перевірено.
 

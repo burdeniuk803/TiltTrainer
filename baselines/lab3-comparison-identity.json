@@ -1,0 +1,9 @@
+{
+  "source_id": "a719178d9e4deaaa370d7e6120d28ac61186e0e7ced66dc0925b8d289ff9bf44",
+  "archive_sha256": "9e71d62c95ed5610933429885d1c9646700621bc51199b79ce5373a1702a9bf4",
+  "manifest_sha256": "aef24da1d04286fbb84e68c19c24e1acb1a98dd8fbaa0f1be14c0b244075e7f0",
+  "source_files": 165,
+  "build": "make build FIRMWARE_ARGS='RTOS=0 BUILD_DIR=build-lab3-compare'",
+  "elf_sha256": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+  "hex_sha256": "525cfdfdf6503beeeed66abcda06f799c89d9131119fb2fb879c72f07e2a5881"
+}

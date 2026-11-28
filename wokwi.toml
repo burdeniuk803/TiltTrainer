@@ -1,5 +1,6 @@
 [wokwi]
 version = 1
-firmware = 'firmware/build/firmware.hex'
-elf = 'firmware/build/firmware.elf'
-rfc2217ServerPort = 43303
+# Buildable comparison baseline. Full RTOS product currently exceeds code flash.
+firmware = 'firmware/build-lab3-compare/firmware.hex'
+elf = 'firmware/build-lab3-compare/firmware.elf'
+rfc2217ServerPort = 48502

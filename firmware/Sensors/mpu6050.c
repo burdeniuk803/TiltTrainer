@@ -26,10 +26,19 @@ void tt_imu_decode(const uint8_t raw[14], tt_sample *sample)
 {
   memcpy(sample->raw, raw, 14);
   for (size_t i = 0; i < 3; ++i) {
+#if TT_RTOS
+    sample->acceleration[i] = signed_word(raw + 2 * i);
+    sample->angular_rate[i] = signed_word(raw + 8 + 2 * i);
+#else
     sample->acceleration[i] = (float)signed_word(raw + 2 * i) / 16384.0f;
     sample->angular_rate[i] = (float)signed_word(raw + 8 + 2 * i) / 131.0f;
+#endif
   }
+#if TT_RTOS
+  sample->temperature_raw = signed_word(raw + 6);
+#else
   sample->temperature = (float)signed_word(raw + 6) / 340.0f + 36.53f;
+#endif
 }
 tt_io_result tt_imu_read(tt_imu *imu, tt_sample *sample)
 {

@@ -30,7 +30,13 @@ OPT = -Os -flto
 # paths
 #######################################
 # Build path
-BUILD_DIR = build
+RTOS ?= 1
+TICK_HZ ?= 1000
+OS_HEAP ?= 5504
+STACK_CHECK ?= 2
+DIAG ?= 0
+BUILD_DIR ?= build-lab4
+KERNEL = Middlewares/FreeRTOS
 
 ######################################
 # source
@@ -73,6 +79,18 @@ Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_i2c_ex.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_uart_ex.c \
 Core/Src/system_stm32c0xx.c  
+
+C_SOURCES += Board/rtos_support.c
+ifneq ($(DIAG),0)
+C_SOURCES := $(filter-out Board/runtime.c,$(C_SOURCES)) Board/rtos_diag.c
+endif
+ifeq ($(RTOS),1)
+C_SOURCES += Trainer/fixed_angle.c
+C_SOURCES += $(KERNEL)/tasks.c $(KERNEL)/queue.c $(KERNEL)/list.c $(KERNEL)/portable/GCC/ARM_CM0/port.c $(KERNEL)/portable/GCC/ARM_CM0/portasm.c
+ifneq ($(DIAG),0)
+C_SOURCES += $(KERNEL)/portable/MemMang/heap_4.c
+endif
+endif
 
 # ASM sources
 ASM_SOURCES =  \
@@ -121,6 +139,7 @@ AS_DEFS =
 # C defines
 WOKWI ?= 1
 C_DEFS =  \
+-DTT_RTOS=$(RTOS) -DTT_TICK_HZ=$(TICK_HZ) -DTT_OS_HEAP=$(OS_HEAP) -DTT_STACK_CHECK=$(STACK_CHECK) -DTT_DIAG=$(DIAG) \
 -DTT_WOKWI=$(WOKWI) \
 -DUSE_HAL_DRIVER \
 -DSTM32C031xx
@@ -131,7 +150,7 @@ AS_INCLUDES =
 
 # C includes
 C_INCLUDES =  \
--IBoard -ISensors -ITrainer \
+-IBoard -ISensors -ITrainer -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 \
 -ICore/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
@@ -145,7 +164,7 @@ ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -fdata-sections -ffuncti
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -fdata-sections -ffunction-sections -fstack-usage -Wstack-usage=512
 
 # Project sources receive stricter diagnostics than unmodified ST sources.
-$(filter-out $(addprefix $(BUILD_DIR)/,$(notdir $(filter Drivers/%,$(C_SOURCES:.c=.o)))),$(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))): CFLAGS += -Wextra -Werror
+$(filter-out $(addprefix $(BUILD_DIR)/,$(notdir $(filter Drivers/% Middlewares/%,$(C_SOURCES:.c=.o)))),$(addprefix $(BUILD_DIR)/,$(notdir $(C_SOURCES:.c=.o)))): CFLAGS += -Wextra -Werror
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
@@ -154,6 +173,9 @@ endif
 
 # Generate dependency information
 CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
+
+# Keep naked ARMv6-M assembly and its literal pools in their own objects.
+$(BUILD_DIR)/portasm.o $(BUILD_DIR)/port.o: CFLAGS += -fno-lto
 
 
 #######################################
@@ -165,12 +187,12 @@ LDSCRIPT = STM32C031C6Tx_FLASH.ld
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
-LDFLAGS = $(MCU) -Os -flto -fstack-usage -Wstack-usage=512 -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections,--print-memory-usage
+LDFLAGS = $(MCU) $(OPT) -fstack-usage -Wstack-usage=512 -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections,--print-memory-usage
 
 # default action: build all
 .PHONY: source-id
 source-id:
-	python3 ../tools/build_id.py --wokwi $(WOKWI)
+	python3 ../tools/build_id.py --wokwi $(WOKWI) --rtos $(RTOS) --tick-hz $(TICK_HZ) --build-dir $(BUILD_DIR) --diag $(DIAG) --heap $(OS_HEAP) --stack-check $(STACK_CHECK)
 all: source-id $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
 
 

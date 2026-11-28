@@ -4,7 +4,7 @@ import json
 import pathlib
 import re
 root = pathlib.Path(__file__).resolve().parents[1]
-allowed = {'stddef.h','stdint.h','stdbool.h','string.h','math.h','timing.h','trainer.h','mpu6050.h','session.h','profile.h','wire.h','stdarg.h','receiver.h','counter.h'}
+allowed = {'stddef.h','stdint.h','stdbool.h','string.h','math.h','timing.h','trainer.h','fixed_angle.h','mpu6050.h','session.h','profile.h','wire.h','stdarg.h','receiver.h','counter.h'}
 for directory in ('Sensors','Trainer'):
     for path in (root/'firmware'/directory).glob('*.[ch]'):
         for include in re.findall(r'#\s*include\s*[<"]([^>"]+)',path.read_text()):

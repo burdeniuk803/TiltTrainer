@@ -1,6 +1,11 @@
 #include "trainer.h"
+#if TT_RTOS
+#include "fixed_angle.h"
+#else
 #include <math.h>
+#endif
 #include <string.h>
+#if !TT_RTOS
 static float norm(const float vector[3])
 {
   return sqrtf(vector[0]*vector[0]+vector[1]*vector[1]+vector[2]*vector[2]);
@@ -24,6 +29,7 @@ bool tt_vector_angle(const float base[3], const float vector[3], float *angle)
   *angle=acosf(dot)*57.2957795131f;
   return isfinite(*angle);
 }
+#endif
 static void clear_window(tt_trainer *t)
 {
   t->window_count=0; t->window_index=0; t->valid=false;
@@ -34,15 +40,21 @@ static void estimate(tt_trainer *t, const tt_sample *sample)
   t->window_index=(t->window_index+1U)%5U;
   if (t->window_count < 5U) ++t->window_count;
   if (t->window_count != 5U) { t->valid=false; return; }
+#if TT_RTOS
+  int32_t sum[3]={0};
+  for (unsigned i=0;i<5;++i) for (unsigned axis=0;axis<3;++axis) sum[axis]+=t->window[i][axis];
+  t->valid=t->adc_valid && tt_fixed_estimate(t->base,sum,&t->angle);
+#else
   float mean[3]={0};
   for (unsigned i=0;i<5;++i) for (unsigned axis=0;axis<3;++axis) mean[axis]+=t->window[i][axis]/5.0f;
   t->valid=t->adc_valid && tt_vector_angle(t->base,mean,&t->angle);
+#endif
 }
-bool tt_boundary_update(tt_boundary *b, float angle, float limit, uint32_t now)
+bool tt_boundary_update(tt_boundary *b, tt_angle angle, tt_angle limit, uint32_t now)
 {
   tt_position target=b->position;
   if (b->position==TT_WITHIN && angle>=limit) target=TT_OUTSIDE;
-  if (b->position==TT_OUTSIDE && angle<=limit-1.0f) target=TT_WITHIN;
+  if (b->position==TT_OUTSIDE && angle<=limit-TT_ONE_DEGREE) target=TT_WITHIN;
   if (target==b->position) { b->pending=false; return false; }
   if (!b->pending || b->target!=target) {
     b->target=target; b->started=now; b->pending=true;
@@ -77,7 +89,11 @@ void tt_request_base(tt_trainer *t, uint32_t now)
   if (t->mode==TT_CALIBRATING || t->mode==TT_SENSOR_ERROR) return;
   clear_window(t);
   t->mode=TT_CALIBRATING; t->valid=false; t->cal_count=0; t->cal_started=now;
+#if TT_RTOS
+  memset(t->cal_sum,0,sizeof t->cal_sum); memset(t->cal_squares,0,sizeof t->cal_squares);
+#else
   memset(t->cal_mean,0,sizeof t->cal_mean); memset(t->cal_m2,0,sizeof t->cal_m2);
+#endif
   t->event=TT_CAL_START; t->reason="COLLECTING";
 }
 static void reject(tt_trainer *t, const char *reason, bool stable)
@@ -95,7 +111,12 @@ void tt_trainer_adc(tt_trainer *t, bool ok, uint16_t adc)
 {
   t->adc_valid=ok && adc<=4095;
   if (!t->adc_valid) { t->valid=false; t->boundary.pending=false; return; }
-  t->adc=adc; t->limit=5.0f+40.0f*(float)adc/4095.0f;
+  t->adc=adc;
+#if TT_RTOS
+  t->limit=5*TT_ONE_DEGREE+40*(int32_t)adc;
+#else
+  t->limit=5.0f+40.0f*(float)adc/4095.0f;
+#endif
 }
 void tt_trainer_sample(tt_trainer *t, const tt_sample *sample, tt_io_result status, uint32_t now)
 {
@@ -135,6 +156,15 @@ void tt_trainer_sample(tt_trainer *t, const tt_sample *sample, tt_io_result stat
   if (now==t->cal_started) return; /* A sample from the request tick is not new. */
   if (!stable) { reject(t,status==TT_IO_OK?"MOTION":"READ_ERROR",false); return; }
   ++t->cal_count;
+#if TT_RTOS
+  for (unsigned axis=0;axis<3;++axis) {
+    int32_t raw=sample->acceleration[axis];
+    t->cal_sum[axis]+=raw;
+    t->cal_squares[axis]+=raw*raw;
+  }
+  if (t->cal_count!=50) return;
+  if (!tt_fixed_calibrate(t)) { reject(t,t->reason,strcmp(t->reason,"VARIANCE")==0); return; }
+#else
   for (unsigned axis=0;axis<3;++axis) {
     float delta=sample->acceleration[axis]-t->cal_mean[axis];
     t->cal_mean[axis]+=delta/(float)t->cal_count;
@@ -146,6 +176,7 @@ void tt_trainer_sample(tt_trainer *t, const tt_sample *sample, tt_io_result stat
   float length=norm(t->cal_mean);
   if (!isfinite(length) || length < 0.001f) { reject(t,"INVALID_MEAN",true); return; }
   for (unsigned axis=0;axis<3;++axis) t->base[axis]=t->cal_mean[axis]/length;
+#endif
   clear_window(t);
   t->boundary=(tt_boundary){0};
   t->base_valid=true; t->mode=TT_TRAINING; t->event=TT_CAL_OK; t->reason="OK";

@@ -21,6 +21,10 @@
 #include "main.h"
 #include "stm32c0xx_it.h"
 #include "measure.h"
+#include "rtos_support.h"
+#if TT_RTOS
+extern void tt_kernel_tick(void);
+#endif
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 /* USER CODE END Includes */
@@ -97,6 +101,8 @@ void HardFault_Handler(void)
 /**
   * @brief This function handles System service call via SWI instruction.
   */
+
+#if !TT_RTOS
 void SVC_Handler(void)
 {
   /* USER CODE BEGIN SVC_IRQn 0 */
@@ -120,6 +126,8 @@ void PendSV_Handler(void)
   /* USER CODE END PendSV_IRQn 1 */
 }
 
+#endif
+
 /**
   * @brief This function handles System tick timer.
   */
@@ -128,7 +136,20 @@ void SysTick_Handler(void)
   /* USER CODE BEGIN SysTick_IRQn 0 */
 
   /* USER CODE END SysTick_IRQn 0 */
-  tt_irq_enter(); HAL_IncTick(); tt_irq_leave();
+  tt_irq_enter();
+#if TT_RTOS
+  if(tt_os_running) {
+    for(unsigned i=0;i<1000U/TT_TICK_HZ;++i) HAL_IncTick();
+    tt_kernel_tick();
+#if TT_DIAG
+    extern void tt_diagnostic_tick(void);
+    tt_diagnostic_tick();
+#endif
+  } else HAL_IncTick();
+#else
+  HAL_IncTick();
+#endif
+  tt_irq_leave();
   /* USER CODE BEGIN SysTick_IRQn 1 */
 
   /* USER CODE END SysTick_IRQn 1 */
