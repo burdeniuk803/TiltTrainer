@@ -1,0 +1,6 @@
+{
+  "name": "TiltTrainer input sequence",
+  "author": "TiltTrainer",
+  "pins": ["BASE", "ADC", "SCL", "SDA"],
+  "controls": [{"id":"scenario","label":"Scenario","type":"range","min":1,"max":5,"step":1}]
+}

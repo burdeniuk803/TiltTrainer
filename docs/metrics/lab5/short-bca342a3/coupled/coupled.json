@@ -1,0 +1,636 @@
+{
+  "elf_sha256": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+  "origin_ms": 10.0,
+  "samples": 569,
+  "accepts_ms": [
+    3080.464725,
+    3502.394675,
+    6042.339525,
+    8542.28745,
+    106540.188525
+  ],
+  "calibration_events": [
+    "EVENT t_us=3075000 t_ms=3075 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0",
+    "EVENT t_us=4061000 t_ms=4061 event=CAL_OK mode=TRAINING reason=OK valid=0",
+    "EVENT t_us=6037000 t_ms=6037 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0",
+    "EVENT t_us=7021000 t_ms=7021 event=CAL_OK mode=TRAINING reason=OK valid=0",
+    "EVENT t_us=8537000 t_ms=8537 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0",
+    "EVENT t_us=9521000 t_ms=9521 event=CAL_OK mode=TRAINING reason=OK valid=0",
+    "EVENT t_us=106538000 t_ms=106538 event=CAL_START mode=CALIBRATING reason=COLLECTING valid=0",
+    "EVENT t_us=107521000 t_ms=107521 event=CAL_OK mode=TRAINING reason=OK valid=0"
+  ],
+  "data_during_first_calibration": [
+    "DATA t_ms=3017 mode=WAIT_BASE valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2048",
+    "DATA t_ms=3217 mode=CALIBRATING valid=0 angle_deg=NA limit_deg=5.0 state=NA adc=0",
+    "DATA t_ms=3417 mode=CALIBRATING valid=0 angle_deg=NA limit_deg=5.0 state=NA adc=0",
+    "DATA t_ms=3617 mode=CALIBRATING valid=0 angle_deg=NA limit_deg=15.0 state=NA adc=1024",
+    "DATA t_ms=3817 mode=CALIBRATING valid=0 angle_deg=NA limit_deg=35.0 state=NA adc=3072",
+    "DATA t_ms=4017 mode=CALIBRATING valid=0 angle_deg=NA limit_deg=35.0 state=NA adc=3072"
+  ],
+  "training_start_ms": 4217,
+  "complete_three_second_cycles": 30,
+  "cycles": [
+    {
+      "n": 1,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.70027499999924
+      ],
+      "exit_delay_ms": [
+        136.46442500000012
+      ],
+      "position_events": [
+        [
+          1198.7292249999991,
+          "EVENT t_us=13201000 t_ms=13201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.728649999999,
+          "EVENT t_us=14141000 t_ms=14141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 2,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.63777499999924
+      ],
+      "exit_delay_ms": [
+        136.3249250000008
+      ],
+      "position_events": [
+        [
+          1198.6292250000006,
+          "EVENT t_us=16201000 t_ms=16201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.6101500000004,
+          "EVENT t_us=17141000 t_ms=17141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 3,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.52127499999915
+      ],
+      "exit_delay_ms": [
+        136.2624250000008
+      ],
+      "position_events": [
+        [
+          1198.6042249999991,
+          "EVENT t_us=19201000 t_ms=19201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.5479000000014,
+          "EVENT t_us=20141000 t_ms=20141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 4,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.45877499999915
+      ],
+      "exit_delay_ms": [
+        136.19994999999835
+      ],
+      "position_events": [
+        [
+          1198.5417249999991,
+          "EVENT t_us=22201000 t_ms=22201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.4851500000004,
+          "EVENT t_us=23141000 t_ms=23141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 5,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.39627499999915
+      ],
+      "exit_delay_ms": [
+        136.13744999999835
+      ],
+      "position_events": [
+        [
+          1198.479725000001,
+          "EVENT t_us=25201000 t_ms=25201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.4226500000004,
+          "EVENT t_us=26141000 t_ms=26141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 6,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.33377499999915
+      ],
+      "exit_delay_ms": [
+        136.07494999999835
+      ],
+      "position_events": [
+        [
+          1198.4167249999991,
+          "EVENT t_us=28201000 t_ms=28201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.3601500000004,
+          "EVENT t_us=29141000 t_ms=29141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 7,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.27127499999915
+      ],
+      "exit_delay_ms": [
+        136.01244999999835
+      ],
+      "position_events": [
+        [
+          1198.3542249999991,
+          "EVENT t_us=31201000 t_ms=31201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.2981499999987,
+          "EVENT t_us=32141000 t_ms=32141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 8,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.20877499999915
+      ],
+      "exit_delay_ms": [
+        135.949950000002
+      ],
+      "position_events": [
+        [
+          1198.2917250000028,
+          "EVENT t_us=34201000 t_ms=34201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.2351500000004,
+          "EVENT t_us=35141000 t_ms=35141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 9,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.14677500000107
+      ],
+      "exit_delay_ms": [
+        135.887450000002
+      ],
+      "position_events": [
+        [
+          1198.2292250000028,
+          "EVENT t_us=37201000 t_ms=37201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.1726500000004,
+          "EVENT t_us=38141000 t_ms=38141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 10,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.08377499999915
+      ],
+      "exit_delay_ms": [
+        135.82544999999664
+      ],
+      "position_events": [
+        [
+          1198.1667250000028,
+          "EVENT t_us=40201000 t_ms=40201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.1101500000004,
+          "EVENT t_us=41141000 t_ms=41141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 11,
+      "short_response": [],
+      "entry_delay_ms": [
+        196.02127499999915
+      ],
+      "exit_delay_ms": [
+        135.7624250000008
+      ],
+      "position_events": [
+        [
+          1198.1042250000028,
+          "EVENT t_us=43201000 t_ms=43201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2138.0476500000004,
+          "EVENT t_us=44141000 t_ms=44141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 12,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.95877499999915
+      ],
+      "exit_delay_ms": [
+        135.6999250000008
+      ],
+      "position_events": [
+        [
+          1198.0417250000028,
+          "EVENT t_us=46201000 t_ms=46201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.9851500000004,
+          "EVENT t_us=47141000 t_ms=47141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 13,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.89627499999915
+      ],
+      "exit_delay_ms": [
+        135.6374250000008
+      ],
+      "position_events": [
+        [
+          1197.9797249999974,
+          "EVENT t_us=49201000 t_ms=49201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.9226500000004,
+          "EVENT t_us=50141000 t_ms=50141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 14,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.83377499999915
+      ],
+      "exit_delay_ms": [
+        135.5749250000008
+      ],
+      "position_events": [
+        [
+          1197.916975,
+          "EVENT t_us=52201000 t_ms=52201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.8601500000004,
+          "EVENT t_us=53141000 t_ms=53141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 15,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.7720249999984
+      ],
+      "exit_delay_ms": [
+        135.5124250000008
+      ],
+      "position_events": [
+        [
+          1197.8542250000028,
+          "EVENT t_us=55201000 t_ms=55201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.7981500000024,
+          "EVENT t_us=56141000 t_ms=56141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 16,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.70877499999915
+      ],
+      "exit_delay_ms": [
+        135.45067500000005
+      ],
+      "position_events": [
+        [
+          1197.7917250000028,
+          "EVENT t_us=58201000 t_ms=58201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.7351500000004,
+          "EVENT t_us=59141000 t_ms=59141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 17,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.64627499999915
+      ],
+      "exit_delay_ms": [
+        135.3874250000008
+      ],
+      "position_events": [
+        [
+          1197.7297249999974,
+          "EVENT t_us=61201000 t_ms=61201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.6726500000004,
+          "EVENT t_us=62141000 t_ms=62141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 18,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.5845249999984
+      ],
+      "exit_delay_ms": [
+        135.3249250000008
+      ],
+      "position_events": [
+        [
+          1197.6667250000028,
+          "EVENT t_us=64201000 t_ms=64201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.6101500000004,
+          "EVENT t_us=65141000 t_ms=65141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 19,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.52127500000643
+      ],
+      "exit_delay_ms": [
+        135.26317500000005
+      ],
+      "position_events": [
+        [
+          1197.6042250000028,
+          "EVENT t_us=67201000 t_ms=67201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.547649999993,
+          "EVENT t_us=68141000 t_ms=68141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 20,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.45877500000643
+      ],
+      "exit_delay_ms": [
+        135.19992499999353
+      ],
+      "position_events": [
+        [
+          1197.5417250000028,
+          "EVENT t_us=70201000 t_ms=70201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.485149999993,
+          "EVENT t_us=71141000 t_ms=71141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 21,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.39627500000643
+      ],
+      "exit_delay_ms": [
+        135.13742499999353
+      ],
+      "position_events": [
+        [
+          1197.4792250000028,
+          "EVENT t_us=73201000 t_ms=73201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.422649999993,
+          "EVENT t_us=74141000 t_ms=74141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 22,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.33377500000643
+      ],
+      "exit_delay_ms": [
+        135.07492499999353
+      ],
+      "position_events": [
+        [
+          1197.4167250000028,
+          "EVENT t_us=76201000 t_ms=76201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.360149999993,
+          "EVENT t_us=77141000 t_ms=77141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 23,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.27127500000643
+      ],
+      "exit_delay_ms": [
+        135.01242499999353
+      ],
+      "position_events": [
+        [
+          1197.3542250000028,
+          "EVENT t_us=79201000 t_ms=79201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.297649999993,
+          "EVENT t_us=80141000 t_ms=80141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 24,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.20877500000643
+      ],
+      "exit_delay_ms": [
+        134.94994999999471
+      ],
+      "position_events": [
+        [
+          1197.2924749999947,
+          "EVENT t_us=82201000 t_ms=82201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.235149999993,
+          "EVENT t_us=83141000 t_ms=83141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 25,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.14627500000643
+      ],
+      "exit_delay_ms": [
+        134.88744999999471
+      ],
+      "position_events": [
+        [
+          1197.2292250000028,
+          "EVENT t_us=85201000 t_ms=85201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.172649999993,
+          "EVENT t_us=86141000 t_ms=86141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 26,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.08377500000643
+      ],
+      "exit_delay_ms": [
+        134.82494999999471
+      ],
+      "position_events": [
+        [
+          1197.1667250000028,
+          "EVENT t_us=88201000 t_ms=88201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.1106500000024,
+          "EVENT t_us=89141000 t_ms=89141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 27,
+      "short_response": [],
+      "entry_delay_ms": [
+        195.02127500000643
+      ],
+      "exit_delay_ms": [
+        134.76244999999471
+      ],
+      "position_events": [
+        [
+          1197.1042250000028,
+          "EVENT t_us=91201000 t_ms=91201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2137.047649999993,
+          "EVENT t_us=92141000 t_ms=92141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 28,
+      "short_response": [],
+      "entry_delay_ms": [
+        194.95927500000107
+      ],
+      "exit_delay_ms": [
+        134.69994999999471
+      ],
+      "position_events": [
+        [
+          1197.0417250000028,
+          "EVENT t_us=94201000 t_ms=94201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2136.985149999993,
+          "EVENT t_us=95141000 t_ms=95141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 29,
+      "short_response": [],
+      "entry_delay_ms": [
+        194.89627500000643
+      ],
+      "exit_delay_ms": [
+        134.6379500000039
+      ],
+      "position_events": [
+        [
+          1196.9792250000028,
+          "EVENT t_us=97201000 t_ms=97201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2136.922649999993,
+          "EVENT t_us=98141000 t_ms=98141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    },
+    {
+      "n": 30,
+      "short_response": [],
+      "entry_delay_ms": [
+        194.83377500000643
+      ],
+      "exit_delay_ms": [
+        134.57494999999471
+      ],
+      "position_events": [
+        [
+          1196.893225000007,
+          "EVENT t_us=100201000 t_ms=100201 event=POSITION mode=TRAINING reason=OK valid=1"
+        ],
+        [
+          2136.8741500000033,
+          "EVENT t_us=101141000 t_ms=101141 event=POSITION mode=TRAINING reason=OK valid=1"
+        ]
+      ]
+    }
+  ],
+  "STORE_errors": 5,
+  "fatal": []
+}

@@ -1,0 +1,39 @@
+{
+  "window_vcd_ms": [
+    10000,
+    18000
+  ],
+  "source": "GPIO task code from traceTASK_SWITCHED_IN, tick spans xTaskIncrementTick only. IRQ envelope overlaps task tag. Exclude IRQ/tick from idle-exclusive share.",
+  "task_tag_pct": {
+    "0": 80.59265875,
+    "3": 4.84937375,
+    "4": 5.8680246875,
+    "1": 2.5237765625,
+    "2": 6.16616625
+  },
+  "idle_excluding_irq_tick_pct": 75.849828125,
+  "tick_envelope_pct": 1.9553971875,
+  "irq_envelope_pct": 5.1995484375,
+  "task_switches": 3888,
+  "tick_rises": 1601,
+  "tick_width_us": {
+    "n": 1601,
+    "min": 9.675,
+    "mean": 97.70879138038725,
+    "max": 256.5,
+    "p99": 232.0
+  },
+  "MPU_gap_ms": {
+    "n": 204,
+    "min": 17.364974999999998,
+    "mean": 39.11766875,
+    "max": 104.863075,
+    "p99": 94.99210000000001
+  },
+  "MPU_abs_jitter_max_ms": 84.863075,
+  "preemption_base_fall_ms": null,
+  "nearby_task_transitions": [],
+  "end_TASKS": [],
+  "full_s3_valid": false,
+  "last_DATA_mcu_ms": 19827
+}

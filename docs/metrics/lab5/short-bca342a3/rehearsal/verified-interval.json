@@ -1,0 +1,61 @@
+{
+  "elf": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+  "scenario": "S2",
+  "UART_bytes": 90586,
+  "wire_bytes": 90768,
+  "identical_prefix": 90586,
+  "comparable_bytes": 90586,
+  "wire_sha256": "6d3d5137ba40a555d0957955dde6cd14ae445f20709d70c73f5a1f92d4b1de76",
+  "VCD_sha256": "557ad70171cc74a2ff39ef2af0f5e307fbf4f04467a56fced637b2c005cad7c6",
+  "signal_window": {
+    "end_ms": 187991.928075,
+    "first_byte_ms": 23.777175,
+    "last_byte_ms": 187832.1848,
+    "MPU_rises_whole_capture": 9394,
+    "ADC_rises_whole_capture": 1880
+  },
+  "collector": {
+    "valid_interval": true,
+    "target_mcu_ms": 180000,
+    "mcu_interval_ms": 187000,
+    "data_count": 936,
+    "max_data_gap_ms": 200,
+    "boot_count": 1,
+    "builds": [
+      "ad1456adcd0867c8"
+    ],
+    "fatal": [],
+    "issues": [],
+    "store_errors": 2,
+    "persistence_pass": false,
+    "first_mcu_ms": 217,
+    "last_mcu_ms": 187217,
+    "training_start_ms": 4217,
+    "training_interval_ms": 180000,
+    "elf_sha256": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+    "finished_utc": "2026-11-28T21:56:50.767954+00:00",
+    "host_elapsed_s": 189.089027208,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "cfca34c9e540c68f2d52c184fa522f1ccae69a54f8270d4b1014c52c6cbe05ee",
+    "native_stop_required": true,
+    "vcd_validation_pending": true
+  },
+  "builds": [
+    "ad1456adcd0867c8"
+  ],
+  "modes": {
+    "WAIT_BASE": 15,
+    "CALIBRATING": 5,
+    "TRAINING": 916
+  },
+  "fatal": [],
+  "min_gap_mcu_ms": 200,
+  "max_gap_mcu_ms": 200,
+  "full_window_valid": true,
+  "registered_at": "2026-11-28T21:53:39.683144+00:00",
+  "finished_at": "2026-11-28T21:56:53.352590+00:00",
+  "continuous_training": true,
+  "training_rows": 901,
+  "in_training_max_gap_ms": 200,
+  "post_window_fault": []
+}

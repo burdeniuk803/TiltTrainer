@@ -1,0 +1,135 @@
+{
+  "ELF": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+  "case": "S1",
+  "wire_prefix_matches": true,
+  "VCD_sha256": "0375e35146579ef019517e9dfecf75b2a31fb1a6f591460ceaf10c89ce846803",
+  "stored_UART_bytes": 103503,
+  "last_DATA": [
+    [
+      232823.201075,
+      232817,
+      "TRAINING"
+    ]
+  ],
+  "mode_counts": {
+    "WAIT_BASE": 15,
+    "CALIBRATING": 5,
+    "TRAINING": 1144
+  },
+  "ACK_by_command": {
+    "STATS": 5,
+    "TASKS": 5,
+    "WORK 0": 1,
+    "FLASH": 1
+  },
+  "ACK_internal_rx_to_dispatch_ms": {
+    "n": 12,
+    "min": 0.0,
+    "mean": 6.333333333333333,
+    "max": 23.0
+  },
+  "IO_peaks": {
+    "rx_overrun": 0,
+    "rx_overflow": 0,
+    "line_overflow": 0,
+    "commands": 10,
+    "tx_drop": 0,
+    "tx_peak": 739
+  },
+  "fatal": [],
+  "RX_complete_lines": 12,
+  "STORE_ERROR": 1,
+  "wire_ACK_pairs": [
+    {
+      "n": 1,
+      "command": "STATS",
+      "RX_ms": 1058.27785,
+      "ACK_ms": 1066.896925,
+      "latency_ms": 8.619075000000066
+    },
+    {
+      "n": 2,
+      "command": "TASKS",
+      "RX_ms": 1058.79915,
+      "ACK_ms": 1080.8108,
+      "latency_ms": 22.011649999999918
+    },
+    {
+      "n": 3,
+      "command": "STATS",
+      "RX_ms": 61133.220025,
+      "ACK_ms": 61139.74815,
+      "latency_ms": 6.52812499999709
+    },
+    {
+      "n": 4,
+      "command": "TASKS",
+      "RX_ms": 61133.741325,
+      "ACK_ms": 61157.604775,
+      "latency_ms": 23.8634499999971
+    },
+    {
+      "n": 5,
+      "command": "STATS",
+      "RX_ms": 121121.5663,
+      "ACK_ms": 121128.6401,
+      "latency_ms": 7.0737999999983
+    },
+    {
+      "n": 6,
+      "command": "TASKS",
+      "RX_ms": 121122.0876,
+      "ACK_ms": 121146.634975,
+      "latency_ms": 24.547374999994645
+    },
+    {
+      "n": 7,
+      "command": "STATS",
+      "RX_ms": 181095.79725,
+      "ACK_ms": 181105.2033,
+      "latency_ms": 9.4060499999905
+    },
+    {
+      "n": 8,
+      "command": "TASKS",
+      "RX_ms": 181096.31855,
+      "ACK_ms": 181123.433675,
+      "latency_ms": 27.115125000011176
+    },
+    {
+      "n": 9,
+      "command": "WORK 0",
+      "RX_ms": 214338.35095,
+      "ACK_ms": 214344.43355,
+      "latency_ms": 6.082599999994272
+    },
+    {
+      "n": 10,
+      "command": "STATS",
+      "RX_ms": 214338.959125,
+      "ACK_ms": 214370.516,
+      "latency_ms": 31.556875000009313
+    },
+    {
+      "n": 11,
+      "command": "TASKS",
+      "RX_ms": 214346.89865,
+      "ACK_ms": 214384.9287,
+      "latency_ms": 38.03005000000121
+    },
+    {
+      "n": 12,
+      "command": "FLASH",
+      "RX_ms": 214347.419925,
+      "ACK_ms": 214428.976325,
+      "latency_ms": 81.5564000000013
+    }
+  ],
+  "wire_ACK_first_byte_to_ACK_ms": {
+    "n": 12,
+    "min": 6.082599999994272,
+    "mean": 23.865881249999575,
+    "max": 81.5564000000013
+  },
+  "unmatched_RX": []
+}

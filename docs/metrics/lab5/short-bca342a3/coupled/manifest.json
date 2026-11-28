@@ -1,0 +1,61 @@
+{
+  "scenario": "coupled",
+  "expected_build": "ad1456adcd0867c8",
+  "target_mcu_ms": 110000,
+  "files": {
+    "diagram.json": "b1dbe230f83eab87205130a26227819fee0fe0af32aeaedd056594f819b11430",
+    "firmware.elf": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+    "firmware.hex": "5ad13e8dac379fbbb1b1b67cfeaed445abf096200c99fa4da00c89bdb8b723e1",
+    "source-manifest.json": "b6a5de19b520b8acc341247a1de5dda7e5c422ad2247aa690ed6e16072cee6ba",
+    "trainer-inputs.c": "7dc46593d6098fc97668b48cfd80df726e2ac49c2c7dbe66efaeb4f434b118ac",
+    "trainer-inputs.chip.json": "ded17629360f2a0601b51ee74cf019f783c700ede04009d9b849554aabbc08dd",
+    "trainer-inputs.chip.wasm": "03c48ba3daa8bc32d02d6d920cbcefb45204f23ebf1b45be37131cd66a53a3ff",
+    "wokwi-api.h": "f72cbb878f7b54017b3eae0450a410905759934e00fbb508cad198951a016c57",
+    "wokwi.toml": "f076abda1a92529be5bccb64eb53538fe503ebe0604987f3aefb11fdcbb9d430"
+  },
+  "collector_sha256": "108892b6aa40e0d8b6b9f1ead500f34a7031bc74d65f52b2722603809b14b599",
+  "commands": [
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 1017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 1017
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 61017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 61017
+    },
+    {
+      "kind": "send",
+      "command": "WORK 0",
+      "mcu_observed_ms": 110217
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 110217
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 110217
+    },
+    {
+      "kind": "send",
+      "command": "FLASH",
+      "mcu_observed_ms": 110217
+    }
+  ],
+  "UART_sha256": "9caa65456f02fa1045830467d3dc3bbd35988e994e2815b4ceef6b5e07231d9a",
+  "VCD_sha256": "58e28130fb7e0ef0b7cbd805ee249723380a1b4f1442f03f144b0b2c3b04eb20"
+}

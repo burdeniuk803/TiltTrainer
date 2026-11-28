@@ -1,0 +1,34 @@
+{
+  "ELF": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+  "VCD_sha256": "fe538b5423efc2f19b7e37eef9497e4bec8d0ece5dd3b4367716ce7aba0ac5e1",
+  "matching_base_edges": 0,
+  "complete_examples": 0,
+  "all_candidates": [],
+  "tick_preemption": {
+    "tick_VCD_ms": 40162.37025,
+    "transitions": [
+      {
+        "at_us": 0.0,
+        "context": "Store"
+      },
+      {
+        "at_us": 125.825,
+        "context": "Trainer"
+      },
+      {
+        "at_us": 271.775,
+        "context": "Motion"
+      },
+      {
+        "at_us": 2563.25,
+        "context": "Trainer"
+      },
+      {
+        "at_us": 2837.375,
+        "context": "Store"
+      }
+    ],
+    "MPU_rise_after_tick_us": 334.675,
+    "WORK_high_entire_window": true
+  }
+}

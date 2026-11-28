@@ -1,0 +1,111 @@
+{
+  "scenario": "S2",
+  "expected_build": "ad1456adcd0867c8",
+  "target_mcu_ms": 180000,
+  "files": {
+    "diagram.json": "b774ce5d88e965275ec247ec6fc9340ee0c2092491d57b274e071afce868edd2",
+    "firmware.elf": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+    "firmware.hex": "5ad13e8dac379fbbb1b1b67cfeaed445abf096200c99fa4da00c89bdb8b723e1",
+    "source-manifest.json": "b6a5de19b520b8acc341247a1de5dda7e5c422ad2247aa690ed6e16072cee6ba",
+    "trainer-inputs.c": "f911b14aeea2ab05d8611a0117a93e35a066f15e81d7d19296f5fc28395ecef6",
+    "trainer-inputs.chip.json": "ded17629360f2a0601b51ee74cf019f783c700ede04009d9b849554aabbc08dd",
+    "trainer-inputs.chip.wasm": "7b20db171ff1413726e894a638357f05bca5af9fd2df0e1a31e21762906a011e",
+    "wokwi-api.h": "f72cbb878f7b54017b3eae0450a410905759934e00fbb508cad198951a016c57",
+    "wokwi.toml": "f076abda1a92529be5bccb64eb53538fe503ebe0604987f3aefb11fdcbb9d430"
+  },
+  "collector_sha256": "4a7dcd2fc4b9d5d5c6023543b2a8c6d7b698b0615fd7d4d1b743a817cd812743",
+  "commands": [
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 1017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 1017
+    },
+    {
+      "kind": "send",
+      "command": "SAVE",
+      "mcu_observed_ms": 30017
+    },
+    {
+      "kind": "send",
+      "command": "LAST",
+      "mcu_observed_ms": 60017
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 61017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 61017
+    },
+    {
+      "kind": "send",
+      "command": "CHECK",
+      "mcu_observed_ms": 90017
+    },
+    {
+      "kind": "send",
+      "command": "SAVE",
+      "mcu_observed_ms": 120017
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 121017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 121017
+    },
+    {
+      "kind": "send",
+      "command": "LAST",
+      "mcu_observed_ms": 150017
+    },
+    {
+      "kind": "send",
+      "command": "CHECK",
+      "mcu_observed_ms": 180217
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 181017
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 181017
+    },
+    {
+      "kind": "send",
+      "command": "WORK 0",
+      "mcu_observed_ms": 184217
+    },
+    {
+      "kind": "send",
+      "command": "STATS",
+      "mcu_observed_ms": 184217
+    },
+    {
+      "kind": "send",
+      "command": "TASKS",
+      "mcu_observed_ms": 184217
+    },
+    {
+      "kind": "send",
+      "command": "FLASH",
+      "mcu_observed_ms": 184217
+    }
+  ],
+  "UART_sha256": "cfca34c9e540c68f2d52c184fa522f1ccae69a54f8270d4b1014c52c6cbe05ee",
+  "VCD_sha256": "557ad70171cc74a2ff39ef2af0f5e307fbf4f04467a56fced637b2c005cad7c6"
+}
