@@ -23,7 +23,8 @@ void HAL_NVIC_SetPriority(int irq, unsigned prio, unsigned sub) {
 }
 void HAL_NVIC_EnableIRQ(int irq) { assert(irq == I2C1_IRQn); rx_irq = true; }
 void HAL_NVIC_DisableIRQ(int irq) { assert(irq == I2C1_IRQn); rx_irq = false; }
-static bool advance_pending, stuck, nack, busy_start;
+static unsigned advance_pending;
+static bool stuck, nack, busy_start;
 static unsigned resets, writes, responses, inits, hal_state, hal_error;
 static tt_io_result result;
 static uint8_t id = 0x68;
@@ -37,8 +38,8 @@ void Q_onError(char const *const module, int_t const number) {
 }
 void QActive_ctor(QActive *const me, QStateHandler const fn) { QHsm_ctor((QHsm *)me, fn); }
 void app_post(enum Roles who, enum TrainerSignals sig) {
-    assert(who == MOTION && sig == ADVANCE_SIG && !advance_pending);
-    advance_pending = true;
+    assert(who == MOTION && sig == ADVANCE_SIG && advance_pending < 2U);
+    ++advance_pending;
 }
 void app_number(enum Roles who, enum TrainerSignals sig, uint32_t value) {
     assert(who == TRAINER && sig == START_RESULT_SIG);
@@ -116,7 +117,7 @@ static void dispatch(enum TrainerSignals sig) {
 static void settle(void) {
     for (unsigned i = 0; advance_pending; ++i) {
         assert(i < 2000);
-        advance_pending = false;
+        --advance_pending;
         counter.VAL = (counter.VAL + 48000 - 480) % 48000;
         if (counter.VAL == 47999)
             ++now;
@@ -149,10 +150,17 @@ int main(void) {
     dispatch(ACQUIRE_SIG);
     settle();
     assert(result == TT_IO_TIMEOUT && now - t == 10);
-    stuck = false;
+    unsigned completed = responses;
+    dispatch(ADVANCE_SIG); /* delayed poll after the timed-out transaction */
+    assert(responses == completed && !advance_pending);
     dispatch(ACQUIRE_SIG);
+    assert(advance_pending == 1U);
+    dispatch(ADVANCE_SIG); /* old poll arrives while the new HAL request is busy */
+    assert(responses == completed && advance_pending == 2U);
+    stuck = false;
     settle();
-    assert(result == TT_IO_OK);
+    assert(result == TT_IO_OK && responses == completed + 1U && !advance_pending);
+    puts("Motion late poll: ignored after timeout, no reply while next bus is busy, exactly one reply after completion");
     partial_read = true;
     dispatch(ACQUIRE_SIG);
     settle();
