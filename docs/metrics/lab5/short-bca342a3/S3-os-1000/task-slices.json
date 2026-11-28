@@ -1,0 +1,75 @@
+{
+  "window_ms": [
+    10000,
+    18000
+  ],
+  "capture_sha256": "fe538b5423efc2f19b7e37eef9497e4bec8d0ece5dd3b4367716ce7aba0ac5e1",
+  "tasks": {
+    "IDLE": {
+      "tagged_percent": 80.092784375,
+      "uninterrupted_residence": {
+        "count": 1181,
+        "min_ms": 0.13075,
+        "mean_ms": 5.412172650296359,
+        "max_ms": 15.756925
+      }
+    },
+    "Store": {
+      "tagged_percent": 0.388941875,
+      "uninterrupted_residence": {
+        "count": 52,
+        "min_ms": 0.15395,
+        "mean_ms": 0.5983721153846154,
+        "max_ms": 5.6314
+      }
+    },
+    "Console": {
+      "tagged_percent": 1.9848071875,
+      "uninterrupted_residence": {
+        "count": 231,
+        "min_ms": 0.150725,
+        "mean_ms": 0.6873791125541125,
+        "max_ms": 3.207225
+      }
+    },
+    "Trainer": {
+      "tagged_percent": 6.231753125,
+      "uninterrupted_residence": {
+        "count": 1592,
+        "min_ms": 0.12825,
+        "mean_ms": 0.31315342336683416,
+        "max_ms": 1.711475
+      }
+    },
+    "Motion": {
+      "tagged_percent": 11.3017134375,
+      "uninterrupted_residence": {
+        "count": 400,
+        "min_ms": 2.246825,
+        "mean_ms": 2.2603426875,
+        "max_ms": 2.3841
+      }
+    }
+  },
+  "MPU_MARK": {
+    "start_interval": {
+      "count": 399,
+      "min_ms": 19.456175,
+      "mean_ms": 19.99958521303258,
+      "max_ms": 20.574075
+    },
+    "signed_jitter": {
+      "count": 399,
+      "min_ms": -0.5438249999999982,
+      "mean_ms": -0.0004147869674183899,
+      "max_ms": 0.5740750000000006
+    },
+    "transaction_duration": {
+      "count": 400,
+      "min_ms": 2.004075,
+      "mean_ms": 2.0155845625,
+      "max_ms": 2.084425
+    },
+    "transactions_longer_than_period": 0
+  }
+}

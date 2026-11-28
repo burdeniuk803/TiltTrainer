@@ -1,0 +1,258 @@
+{
+  "elf": "bca342a3c836eecfe9b0004958f1320b59a31692dac0be8e9f255ce1e4404390",
+  "VCD_sha256": "1dbed7f461ca4b981c1b708f42a23d06f3b7e9b6a74585b9dfb04512e3f8513d",
+  "same_prefix": true,
+  "isolated_commands": [
+    {
+      "command_mcu_ms": 5087.0,
+      "previous_data_mode": "TRAINING",
+      "first_error_mcu_ms": 5140,
+      "ACK_to_error_ms": 53.0,
+      "retry_ok_mcu_ms": 5263.0
+    },
+    {
+      "command_mcu_ms": 20052.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 20100,
+      "ACK_to_error_ms": 48.0,
+      "retry_ok_mcu_ms": 20223.0
+    },
+    {
+      "command_mcu_ms": 25137.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 25200,
+      "ACK_to_error_ms": 63.0,
+      "retry_ok_mcu_ms": 25323.0
+    },
+    {
+      "command_mcu_ms": 40129.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 40180,
+      "ACK_to_error_ms": 51.0,
+      "retry_ok_mcu_ms": 40303.0
+    },
+    {
+      "command_mcu_ms": 45080.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 45140,
+      "ACK_to_error_ms": 60.0,
+      "retry_ok_mcu_ms": 45263.0
+    },
+    {
+      "command_mcu_ms": 60114.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 60160,
+      "ACK_to_error_ms": 46.0,
+      "retry_ok_mcu_ms": 60283.0
+    },
+    {
+      "command_mcu_ms": 65140.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 65200,
+      "ACK_to_error_ms": 60.0,
+      "retry_ok_mcu_ms": 65323.0
+    },
+    {
+      "command_mcu_ms": 80040.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 80100,
+      "ACK_to_error_ms": 60.0,
+      "retry_ok_mcu_ms": 80223.0
+    },
+    {
+      "command_mcu_ms": 85112.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 85160,
+      "ACK_to_error_ms": 48.0,
+      "retry_ok_mcu_ms": 85283.0
+    },
+    {
+      "command_mcu_ms": 100114.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 100160,
+      "ACK_to_error_ms": 46.0,
+      "retry_ok_mcu_ms": 100283.0
+    },
+    {
+      "command_mcu_ms": 105081.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 105140,
+      "ACK_to_error_ms": 59.0,
+      "retry_ok_mcu_ms": 105263.0
+    },
+    {
+      "command_mcu_ms": 120040.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 120100,
+      "ACK_to_error_ms": 60.0,
+      "retry_ok_mcu_ms": 120223.0
+    },
+    {
+      "command_mcu_ms": 125115.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 125160,
+      "ACK_to_error_ms": 45.0,
+      "retry_ok_mcu_ms": 125283.0
+    },
+    {
+      "command_mcu_ms": 140040.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 140100,
+      "ACK_to_error_ms": 60.0,
+      "retry_ok_mcu_ms": 140223.0
+    },
+    {
+      "command_mcu_ms": 145032.0,
+      "previous_data_mode": "WAIT_BASE",
+      "first_error_mcu_ms": 145080,
+      "ACK_to_error_ms": 48.0,
+      "retry_ok_mcu_ms": 145203.0
+    }
+  ],
+  "physical_windows": [
+    {
+      "down_VCD_ms": 10000.0,
+      "up_VCD_ms": 15000.0,
+      "error_on_wire_after_down_ms": 46.79060000000027,
+      "retry_OK_on_wire_after_up_ms": 69.2502000000004,
+      "first_error": [
+        10046.7906,
+        "EVENT t_us=10040000 t_ms=10040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        15069.2502,
+        "RETRY t_us=15063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 30000.0,
+      "up_VCD_ms": 35000.0,
+      "error_on_wire_after_down_ms": 53.06765000000087,
+      "retry_OK_on_wire_after_up_ms": 68.84754999999859,
+      "first_error": [
+        30053.06765,
+        "EVENT t_us=30040000 t_ms=30040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        35068.84755,
+        "RETRY t_us=35063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 50000.0,
+      "up_VCD_ms": 55000.0,
+      "error_on_wire_after_down_ms": 45.996774999999616,
+      "retry_OK_on_wire_after_up_ms": 68.43512500000361,
+      "first_error": [
+        50045.996775,
+        "EVENT t_us=50040000 t_ms=50040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        55068.435125,
+        "RETRY t_us=55063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 70000.0,
+      "up_VCD_ms": 75000.0,
+      "error_on_wire_after_down_ms": 45.542849999998,
+      "retry_OK_on_wire_after_up_ms": 76.25872500000696,
+      "first_error": [
+        70045.54285,
+        "EVENT t_us=70040000 t_ms=70040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        75076.258725,
+        "RETRY t_us=75063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 90000.0,
+      "up_VCD_ms": 95000.0,
+      "error_on_wire_after_down_ms": 45.12270000000717,
+      "retry_OK_on_wire_after_up_ms": 67.5540500000061,
+      "first_error": [
+        90045.1227,
+        "EVENT t_us=90040000 t_ms=90040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        95067.55405,
+        "RETRY t_us=95063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 110000.0,
+      "up_VCD_ms": 115000.0,
+      "error_on_wire_after_down_ms": 52.66820000000007,
+      "retry_OK_on_wire_after_up_ms": 67.15987499999756,
+      "first_error": [
+        110052.6682,
+        "EVENT t_us=110040000 t_ms=110040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        115067.159875,
+        "RETRY t_us=115063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 130000.0,
+      "up_VCD_ms": 135000.0,
+      "error_on_wire_after_down_ms": 44.32009999999718,
+      "retry_OK_on_wire_after_up_ms": 66.74170000001322,
+      "first_error": [
+        130044.3201,
+        "EVENT t_us=130040000 t_ms=130040 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        135066.7417,
+        "RETRY t_us=135063000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 150000.0,
+      "up_VCD_ms": 155000.0,
+      "error_on_wire_after_down_ms": 81.90715000001364,
+      "retry_OK_on_wire_after_up_ms": 120.31625000000349,
+      "first_error": [
+        150081.90715,
+        "EVENT t_us=150078000 t_ms=150078 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        155120.31625,
+        "RETRY t_us=155117000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    },
+    {
+      "down_VCD_ms": 170000.0,
+      "up_VCD_ms": 175000.0,
+      "error_on_wire_after_down_ms": 222.49129999999423,
+      "retry_OK_on_wire_after_up_ms": 119.90549999999348,
+      "first_error": [
+        170222.4913,
+        "EVENT t_us=170219000 t_ms=170219 event=MODE mode=SENSOR_ERROR reason=NACK valid=0"
+      ],
+      "first_success": [
+        175119.9055,
+        "RETRY t_us=175117000 status=OK"
+      ],
+      "ADC_rises": 50,
+      "DATA_on_wire": 25
+    }
+  ]
+}
