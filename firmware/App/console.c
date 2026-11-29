@@ -7,7 +7,7 @@ extern UART_HandleTypeDef huart2;
 static char ring[1152], command[48];
 static unsigned head, tail, inflight, peak, length;
 static volatile unsigned tx_index, tx_limit;
-static uint32_t first_byte, commands, overrun, seen_losses, invalid_lines, dropped;
+static uint32_t first_byte, commands, overrun, seen_losses, invalid_lines, dropped, busy_commands;
 static tt_receiver receiver;
 static QEvt const io_ready = QEVT_INITIALIZER(UART_DONE_SIG);
 static bool discard;
@@ -69,6 +69,10 @@ static bool argument(char const *prefix, unsigned max, unsigned *out) {
     *out = v;
     return true;
 }
+static void command_busy(void) {
+    ++busy_commands;
+    console_reply("ERROR busy\r\n");
+}
 static void parse(void) {
     unsigned n;
     ++commands;
@@ -80,39 +84,43 @@ static void parse(void) {
     else if (!strcmp(command, "QSTAT"))
         app_pool_stats();
     else if (!strcmp(command, "STATS")) {
-        app_post(TRAINER, STATUS_SIG);
+        if (!app_try_post(TRAINER, STATUS_SIG) || !app_try_post(STORE, FLASH_SIG))
+            command_busy();
         console_reply("IO rx_overflow=%lu rx_overrun=%lu line_overflow=%lu tx_drop=%lu tx_peak=%u "
-                "commands=%lu\r\n",
+                "commands=%lu cmd_busy=%lu\r\n",
                 (unsigned long)receiver.dropped, (unsigned long)overrun,
                 (unsigned long)invalid_lines, (unsigned long)(dropped + lost_lines), peak,
-                (unsigned long)commands);
-        app_post(STORE, FLASH_SIG);
-        app_post(CONSOLE, STATS_SIG);
+                (unsigned long)commands, (unsigned long)busy_commands);
+        if (!app_try_post(CONSOLE, STATS_SIG))
+            command_busy();
     } else if (!strcmp(command, "CLOCK")) {
         console_reply(
             "CLOCK now_us=%lu app_ms=%lu hal_ms=%lu resolution_us=1000 masked_ticks=UNKNOWN\r\n",
             (unsigned long)tt_now_us(), (unsigned long)tt_millis(), (unsigned long)HAL_GetTick());
-    } else if (!strcmp(command, "FLASH"))
-        app_post(STORE, FLASH_SIG);
-    else if (!strcmp(command, "SAVE"))
-        app_number(TRAINER, SAVE_SIG, 0);
-    else if (!strcmp(command, "LAST"))
-        app_post(STORE, LAST_SIG);
-    else if (!strcmp(command, "CHECK"))
-        app_post(STORE, CHECK_SIG);
-    else if (!strcmp(command, "DUMP"))
-        app_post(STORE, DUMP_SIG);
-    else if (!strcmp(command, "FAULT") || !strcmp(command, "f"))
-        app_post(MOTION, INJECT_SIG);
-    else if (!strcmp(command, "RESET") || !strcmp(command, "r"))
+    } else if (!strcmp(command, "FLASH")) {
+        if (!app_try_post(STORE, FLASH_SIG)) command_busy();
+    } else if (!strcmp(command, "SAVE")) {
+        if (!app_try_number(TRAINER, SAVE_SIG, 0)) command_busy();
+    } else if (!strcmp(command, "LAST")) {
+        if (!app_try_post(STORE, LAST_SIG)) command_busy();
+    } else if (!strcmp(command, "CHECK")) {
+        if (!app_try_post(STORE, CHECK_SIG)) command_busy();
+    } else if (!strcmp(command, "DUMP")) {
+        if (!app_try_post(STORE, DUMP_SIG)) command_busy();
+    } else if (!strcmp(command, "FAULT") || !strcmp(command, "f")) {
+        if (!app_try_post(MOTION, INJECT_SIG)) command_busy();
+    } else if (!strcmp(command, "RESET") || !strcmp(command, "r"))
         NVIC_SystemReset();
-    else if (argument("PERIOD ", 100, &n) && n)
-        app_number(TRAINER, SET_PERIOD_SIG, n);
-    else if (argument("QUIET ", 1, &n))
-        app_number(TRAINER, QUIET_SIG, n);
+    else if (argument("PERIOD ", 100, &n) && n) {
+        if (!app_try_number(TRAINER, SET_PERIOD_SIG, n)) command_busy();
+    } else if (argument("QUIET ", 1, &n)) {
+        if (!app_try_number(TRAINER, QUIET_SIG, n)) command_busy();
+    }
     else if (argument("WORK ", 50000, &n)) {
-        app_number(STORE, WORK_SIG, n);
-        console_reply("WORK requested_us=%u resolution_us=1000\r\n", n);
+        if (app_try_number(STORE, WORK_SIG, n))
+            console_reply("WORK requested_us=%u resolution_us=1000\r\n", n);
+        else
+            command_busy();
     } else if (!strcmp(command, "HELP"))
         console_reply("HELP STATS CLOCK FLASH SAVE LAST CHECK DUMP FAULT RESET PERIOD 1..100 WORK "
                 "0..50000 QUIET 0|1 TASKS STACK QSTAT\r\n");

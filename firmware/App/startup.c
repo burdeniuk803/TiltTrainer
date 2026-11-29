@@ -30,6 +30,16 @@ void app_number(enum Roles role, enum TrainerSignals sig, uint32_t value) {
     e->value = value;
     QACTIVE_POST(actors[role], &e->super, NULL);
 }
+/* Keep slots for autonomous polls, responses and the current Store slice. */
+bool app_try_post(enum Roles role, enum TrainerSignals sig) {
+    return QACTIVE_POST_X(actors[role], &signals[sig], 4U, NULL);
+}
+bool app_try_number(enum Roles role, enum TrainerSignals sig, uint32_t value) {
+    NumberEvent *e = Q_NEW_X(NumberEvent, 4U, sig);
+    if (!e) return false;
+    e->value = value;
+    return QACTIVE_POST_X(actors[role], &e->super, 4U, NULL);
+}
 void app_log(char const *format, ...) {
     LineEvent *e = Q_NEW_X(LineEvent, 1U, LOG_SIG);
     if (!e) {

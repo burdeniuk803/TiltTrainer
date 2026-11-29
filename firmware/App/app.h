@@ -71,6 +71,8 @@ void console_ctor(void);
 void store_ctor(void);
 void app_post(enum Roles role, enum TrainerSignals sig);
 void app_number(enum Roles role, enum TrainerSignals sig, uint32_t value);
+bool app_try_post(enum Roles role, enum TrainerSignals sig);
+bool app_try_number(enum Roles role, enum TrainerSignals sig, uint32_t value);
 void app_log(char const *format, ...);
 void console_reply(char const *format, ...);
 void app_task_stats(void);
