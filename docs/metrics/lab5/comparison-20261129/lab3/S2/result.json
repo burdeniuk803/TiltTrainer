@@ -1,0 +1,90 @@
+{
+  "elf": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+  "scenario": "S2",
+  "UART_bytes": 1785709,
+  "wire_bytes": 1785973,
+  "identical_prefix": 1785709,
+  "comparable_bytes": 1785709,
+  "wire_sha256": "756bd43ae41a70a95df58fcd73284296802832c59a05c4c84d0f7b891a7cfa34",
+  "VCD_sha256": "488ed5c3a6cacd4568c6330e37f914057745d54a4e345faa26f87dcab777f0e4",
+  "signal_window": {
+    "end_ms": 3610658.09785,
+    "first_byte_ms": 115.190925,
+    "last_byte_ms": 3610650.691425,
+    "MPU_rises_whole_capture": 180481,
+    "ADC_rises_whole_capture": 36107
+  },
+  "collector": {
+    "valid_interval": true,
+    "target_mcu_ms": 3600000,
+    "mcu_interval_ms": 3609802,
+    "data_count": 18050,
+    "max_data_gap_ms": 204,
+    "boot_count": 1,
+    "builds": [
+      "a719178d9e4deaaa"
+    ],
+    "fatal": [],
+    "issues": [],
+    "store_errors": 41,
+    "persistence_pass": false,
+    "first_mcu_ms": 311,
+    "last_mcu_ms": 3610113,
+    "training_start_ms": 4113,
+    "training_interval_ms": 3600002,
+    "elf_sha256": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+    "finished_utc": "2026-11-29T09:36:10.247650+00:00",
+    "host_elapsed_s": 3612.436504875,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "f126d1a9c163cfa63ab4dcb3e0acce12b049dad8a0a2dde57f12bd1ad3ebfb65",
+    "native_stop_required": true,
+    "vcd_validation_pending": true
+  },
+  "builds": [
+    "a719178d9e4deaaa"
+  ],
+  "modes": {
+    "WAIT_BASE": 39,
+    "CALIBRATING": 5,
+    "TRAINING": 18001,
+    "SENSOR_ERROR": 5
+  },
+  "fatal": [],
+  "min_gap_mcu_ms": 196,
+  "max_gap_mcu_ms": 204,
+  "full_window_valid": true,
+  "registered_at": "2026-11-29T08:35:55.187662+00:00",
+  "finished_at": "2026-11-29T09:36:16.628677+00:00",
+  "continuous_training": true,
+  "training_rows": 18001,
+  "in_training_max_gap_ms": 204,
+  "post_window_fault": [
+    "ACK n=243 rx_us=3604140000 start_us=3604140000 resolution_us=1000 cmd=FAULT",
+    "EVENT t_us=3604191000 t_ms=3604191 event=MODE mode=SENSOR_ERROR reason=NACK valid=0",
+    "DATA t_ms=3604311 mode=SENSOR_ERROR valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2050",
+    "DATA t_ms=3604511 mode=SENSOR_ERROR valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2050",
+    "DATA t_ms=3604711 mode=SENSOR_ERROR valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2050",
+    "DATA t_ms=3604911 mode=SENSOR_ERROR valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2050",
+    "DATA t_ms=3605111 mode=SENSOR_ERROR valid=0 angle_deg=NA limit_deg=25.0 state=NA adc=2050",
+    "RETRY t_us=3605194000 status=OK"
+  ],
+  "artifacts": {
+    "UART": "uart.raw.gz",
+    "UART_sha256": "f126d1a9c163cfa63ab4dcb3e0acce12b049dad8a0a2dde57f12bd1ad3ebfb65",
+    "VCD": "capture.vcd.gz",
+    "VCD_sha256": "488ed5c3a6cacd4568c6330e37f914057745d54a4e345faa26f87dcab777f0e4"
+  },
+  "attempt": "S2",
+  "input_files": {
+    "diagram.json": "b774ce5d88e965275ec247ec6fc9340ee0c2092491d57b274e071afce868edd2",
+    "firmware.elf": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+    "firmware.hex": "525cfdfdf6503beeeed66abcda06f799c89d9131119fb2fb879c72f07e2a5881",
+    "source-manifest.json": "aef24da1d04286fbb84e68c19c24e1acb1a98dd8fbaa0f1be14c0b244075e7f0",
+    "trainer-inputs.c": "f911b14aeea2ab05d8611a0117a93e35a066f15e81d7d19296f5fc28395ecef6",
+    "trainer-inputs.chip.json": "ded17629360f2a0601b51ee74cf019f783c700ede04009d9b849554aabbc08dd",
+    "trainer-inputs.chip.wasm": "7b20db171ff1413726e894a638357f05bca5af9fd2df0e1a31e21762906a011e",
+    "wokwi-api.h": "f72cbb878f7b54017b3eae0450a410905759934e00fbb508cad198951a016c57",
+    "wokwi.toml": "f076abda1a92529be5bccb64eb53538fe503ebe0604987f3aefb11fdcbb9d430"
+  },
+  "collector_sha256": "6737bbc9a0f3b362ad6c9aa1e7ccb6805db762a82efa078bec3278efb0091700"
+}

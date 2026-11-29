@@ -1,0 +1,1237 @@
+[
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1113
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1113
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 30115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 60115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 61115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 61115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 90115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 120115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 121115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 121115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 150115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 180115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 181115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 181115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 210115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 240115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 241115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 241115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 270115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 300115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 301115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 301115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 330115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 360115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 361115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 361115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 390115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 420115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 421115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 421115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 450115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 480115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 481115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 481115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 510115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 540115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 541115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 541115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 570115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 600115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 601115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 601115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 630115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 660115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 661115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 661115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 690115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 720115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 721115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 721115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 750115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 780115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 781115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 781115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 810115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 840115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 841115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 841115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 870115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 900115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 901115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 901115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 930115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 960115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 961115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 961115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 990115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1020115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1021115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1021115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1050115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1080115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1081115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1081115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1110115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1140115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1141115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1141115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1170115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1200115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1201115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1201115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1230115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1260115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1261115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1261115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1290115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1320115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1321115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1321115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1350115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1380115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1381115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1381115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1410115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1440115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1441115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1441115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1470115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1500115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1501115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1501115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1530115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1560115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1561115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1561115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1590115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1620115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1621115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1621115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1650115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1680115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1681115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1681115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1710115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1740115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1741115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1741115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1770115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1800115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1801115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1801115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1830115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1860115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1861115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1861115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1890115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 1920115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1921115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1921115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 1950115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 1980115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1981115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1981115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2010115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2040115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2041115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2041115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2070115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2100115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2101115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2101115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2130115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2160115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2161115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2161115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2190115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2220115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2221115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2221115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2250115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2280115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2281115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2281115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2310115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2340115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2341115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2341115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2370115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2400115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2401115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2401115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2430115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2460115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2461115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2461115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2490115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2520115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2521115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2521115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2550115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2580115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2581115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2581115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2610115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2640115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2641115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2641115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2670115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2700115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2701115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2701115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2730115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2760115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2761115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2761115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2790115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2820115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2821115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2821115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2850115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2880115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2881115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2881115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 2910115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 2940115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 2941115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 2941115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 2970115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3000115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3001115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3001115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3030115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3060115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3061115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3061115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3090115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3120115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3121115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3121115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3150115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3180115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3181115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3181115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3210115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3240115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3241115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3241115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3270115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3300115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3301115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3301115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3330115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3360115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3361115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3361115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3390115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3420115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3421115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3421115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3450115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3480115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3481115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3481115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3510115
+  },
+  {
+    "kind": "send",
+    "command": "SAVE",
+    "mcu_observed_ms": 3540115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3541115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3541115
+  },
+  {
+    "kind": "send",
+    "command": "LAST",
+    "mcu_observed_ms": 3570115
+  },
+  {
+    "kind": "send",
+    "command": "CHECK",
+    "mcu_observed_ms": 3600115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3601115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3601115
+  },
+  {
+    "kind": "send",
+    "command": "FAULT",
+    "mcu_observed_ms": 3604115
+  },
+  {
+    "kind": "send",
+    "command": "WORK 0",
+    "mcu_observed_ms": 3604115
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 3604115
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 3604115
+  },
+  {
+    "kind": "send",
+    "command": "FLASH",
+    "mcu_observed_ms": 3604115
+  }
+]

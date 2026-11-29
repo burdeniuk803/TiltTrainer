@@ -1,0 +1,17 @@
+{
+  "elf_sha256": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+  "uart_sha256": "2fc18a02e4af87a158c8a6f16a3ee349c5dd0561b5110d78bde11597a791b9c6",
+  "VCD_sha256": "57a077e6be0a1fc8abc8f4076545cfc0df3f032eafd5ea1af8abe184068b1cce",
+  "training_interval_ms": 1376000,
+  "last_mcu_ms": 1380114,
+  "VCD_last_byte_ms": 1380204.40745,
+  "VCD_end_ms": 1455703.219625,
+  "matched_UART_bytes": 687414,
+  "last_ACK": "ACK n=92 rx_us=1380218000 start_us=1380218000 resolution_us=1000 cmd=SAVE",
+  "STORE_response_after_ACK": false,
+  "last_TX_frame_end_VCD_ms": 1380204.494255,
+  "VCD_tail_after_last_TX_ms": 75498.72537,
+  "UART_TX_edges_after_frame": 0,
+  "MPU_rises_after_frame": 3775,
+  "ADC_rises_after_frame": 755
+}

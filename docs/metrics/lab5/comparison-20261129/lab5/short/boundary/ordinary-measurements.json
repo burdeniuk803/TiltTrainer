@@ -1,0 +1,395 @@
+{
+  "ELF": "f288faad7412dc774fbdb25b08174c102ca5cf09ed0828da74226200ab2ee105",
+  "case": "boundary",
+  "wire_prefix_matches": true,
+  "VCD_sha256": "02dcba0d09fe59bcdc5804e96e96e84f17cd0c8ff7ef4d956653bdd356ec0c39",
+  "stored_UART_bytes": 213731,
+  "last_DATA": [
+    [
+      433817.86985,
+      433620,
+      "UNSTABLE"
+    ]
+  ],
+  "mode_counts": {
+    "WAIT_BASE": 15,
+    "CALIBRATING": 109,
+    "TRAINING": 386,
+    "UNSTABLE": 1658
+  },
+  "ACK_by_command": {
+    "STATS": 16,
+    "TASKS": 9,
+    "WORK 0": 2,
+    "WORK 1000": 1,
+    "WORK 5000": 1,
+    "WORK 10000": 1,
+    "WORK 20000": 1,
+    "WORK 30000": 1,
+    "WORK 50000": 1,
+    "FLASH": 1
+  },
+  "ACK_internal_rx_to_dispatch_ms": {
+    "n": 34,
+    "min": 0.0,
+    "mean": 3.5588235294117645,
+    "max": 16.0
+  },
+  "IO_peaks": {
+    "rx_overflow": 0,
+    "line_overflow": 0,
+    "tx_peak": 1057,
+    "cmd_busy": 0,
+    "rx_overrun": 0,
+    "commands": 32,
+    "tx_drop": 0
+  },
+  "fatal": [],
+  "RX_complete_lines": 34,
+  "STORE_ERROR": 12,
+  "wire_ACK_pairs": [
+    {
+      "n": 1,
+      "command": "STATS",
+      "RX_ms": 1116.87815,
+      "ACK_ms": 1126.08545,
+      "latency_ms": 9.207300000000032
+    },
+    {
+      "n": 2,
+      "command": "TASKS",
+      "RX_ms": 1117.39945,
+      "ACK_ms": 1146.578525,
+      "latency_ms": 29.17907500000001
+    },
+    {
+      "n": 3,
+      "command": "WORK 0",
+      "RX_ms": 5241.5227,
+      "ACK_ms": 5256.546875,
+      "latency_ms": 15.024174999999559
+    },
+    {
+      "n": 4,
+      "command": "STATS",
+      "RX_ms": 5242.130875,
+      "ACK_ms": 5266.887,
+      "latency_ms": 24.756124999999884
+    },
+    {
+      "n": 5,
+      "command": "STATS",
+      "RX_ms": 61300.2525,
+      "ACK_ms": 61317.15585,
+      "latency_ms": 16.9033500000005
+    },
+    {
+      "n": 6,
+      "command": "TASKS",
+      "RX_ms": 61300.7738,
+      "ACK_ms": 61332.298125,
+      "latency_ms": 31.5243249999985
+    },
+    {
+      "n": 7,
+      "command": "WORK 1000",
+      "RX_ms": 65325.494925,
+      "ACK_ms": 65337.2911,
+      "latency_ms": 11.796175000003132
+    },
+    {
+      "n": 8,
+      "command": "STATS",
+      "RX_ms": 65326.363725,
+      "ACK_ms": 65348.331025,
+      "latency_ms": 21.967299999996612
+    },
+    {
+      "n": 9,
+      "command": "STATS",
+      "RX_ms": 121249.023825,
+      "ACK_ms": 121264.897075,
+      "latency_ms": 15.873250000004191
+    },
+    {
+      "n": 10,
+      "command": "TASKS",
+      "RX_ms": 121249.545125,
+      "ACK_ms": 121282.5796,
+      "latency_ms": 33.03447499999311
+    },
+    {
+      "n": 11,
+      "command": "WORK 5000",
+      "RX_ms": 125250.46775,
+      "ACK_ms": 125261.98225,
+      "latency_ms": 11.514500000004773
+    },
+    {
+      "n": 12,
+      "command": "STATS",
+      "RX_ms": 125251.33655,
+      "ACK_ms": 125273.303425,
+      "latency_ms": 21.966874999998254
+    },
+    {
+      "n": 13,
+      "command": "STATS",
+      "RX_ms": 181307.762825,
+      "ACK_ms": 181319.7444,
+      "latency_ms": 11.981574999983422
+    },
+    {
+      "n": 14,
+      "command": "TASKS",
+      "RX_ms": 181308.284125,
+      "ACK_ms": 181423.289275,
+      "latency_ms": 115.00514999998268
+    },
+    {
+      "n": 15,
+      "command": "WORK 10000",
+      "RX_ms": 185133.803875,
+      "ACK_ms": 185137.4713,
+      "latency_ms": 3.667424999992363
+    },
+    {
+      "n": 16,
+      "command": "STATS",
+      "RX_ms": 185134.759575,
+      "ACK_ms": 185150.1925,
+      "latency_ms": 15.432925000000978
+    },
+    {
+      "n": 17,
+      "command": "STATS",
+      "RX_ms": 241284.1893,
+      "ACK_ms": 241300.1008,
+      "latency_ms": 15.911499999987427
+    },
+    {
+      "n": 18,
+      "command": "TASKS",
+      "RX_ms": 241284.7106,
+      "ACK_ms": 241315.6938,
+      "latency_ms": 30.98320000001695
+    },
+    {
+      "n": 19,
+      "command": "WORK 20000",
+      "RX_ms": 245282.23175,
+      "ACK_ms": 245293.875925,
+      "latency_ms": 11.644174999993993
+    },
+    {
+      "n": 20,
+      "command": "STATS",
+      "RX_ms": 245283.18745,
+      "ACK_ms": 245305.383025,
+      "latency_ms": 22.19557499999064
+    },
+    {
+      "n": 21,
+      "command": "STATS",
+      "RX_ms": 301290.64275,
+      "ACK_ms": 301306.7817,
+      "latency_ms": 16.1389499999932
+    },
+    {
+      "n": 22,
+      "command": "TASKS",
+      "RX_ms": 301291.16405,
+      "ACK_ms": 301322.372475,
+      "latency_ms": 31.208424999960698
+    },
+    {
+      "n": 23,
+      "command": "WORK 30000",
+      "RX_ms": 305249.587175,
+      "ACK_ms": 305261.3291,
+      "latency_ms": 11.741924999980256
+    },
+    {
+      "n": 24,
+      "command": "STATS",
+      "RX_ms": 305250.542875,
+      "ACK_ms": 305272.83405,
+      "latency_ms": 22.291175000020303
+    },
+    {
+      "n": 25,
+      "command": "STATS",
+      "RX_ms": 361309.006225,
+      "ACK_ms": 361321.03305,
+      "latency_ms": 12.026825000008103
+    },
+    {
+      "n": 26,
+      "command": "TASKS",
+      "RX_ms": 361309.527525,
+      "ACK_ms": 361337.613025,
+      "latency_ms": 28.085500000044703
+    },
+    {
+      "n": 27,
+      "command": "WORK 50000",
+      "RX_ms": 365274.94685,
+      "ACK_ms": 365286.658525,
+      "latency_ms": 11.711674999969546
+    },
+    {
+      "n": 28,
+      "command": "STATS",
+      "RX_ms": 365275.90255,
+      "ACK_ms": 365419.39135,
+      "latency_ms": 143.4887999999919
+    },
+    {
+      "n": 29,
+      "command": "STATS",
+      "RX_ms": 421342.346775,
+      "ACK_ms": 421354.34305,
+      "latency_ms": 11.99627500004135
+    },
+    {
+      "n": 30,
+      "command": "TASKS",
+      "RX_ms": 421342.868075,
+      "ACK_ms": 421369.9339,
+      "latency_ms": 27.065824999997858
+    },
+    {
+      "n": 31,
+      "command": "WORK 0",
+      "RX_ms": 430434.144775,
+      "ACK_ms": 430445.511675,
+      "latency_ms": 11.366900000022724
+    },
+    {
+      "n": 32,
+      "command": "STATS",
+      "RX_ms": 430434.75295,
+      "ACK_ms": 430458.517075,
+      "latency_ms": 23.76412499998696
+    },
+    {
+      "n": 33,
+      "command": "TASKS",
+      "RX_ms": 430435.274225,
+      "ACK_ms": 430474.031075,
+      "latency_ms": 38.756850000005215
+    },
+    {
+      "n": 34,
+      "command": "FLASH",
+      "RX_ms": 430435.7955,
+      "ACK_ms": 430517.784425,
+      "latency_ms": 81.98892500001239
+    }
+  ],
+  "wire_ACK_first_byte_to_ACK_ms": {
+    "n": 34,
+    "min": 3.667424999992363,
+    "mean": 27.682371323528887,
+    "max": 143.4887999999919
+  },
+  "unmatched_RX": [],
+  "boundary_windows": [
+    {
+      "WORK_us": 0,
+      "start_VCD_ms": 5763.04895,
+      "stop_VCD_ms": 65013.04895,
+      "duration_ms": 59250.0,
+      "MPU_intervals_ms": {
+        "n": 2961,
+        "min": 19.06484999999884,
+        "mean": 19.999891919959474,
+        "max": 20.9700499999999
+      }
+    },
+    {
+      "WORK_us": 1000,
+      "start_VCD_ms": 65844.256075,
+      "stop_VCD_ms": 125019.22845,
+      "duration_ms": 59174.972375,
+      "MPU_intervals_ms": {
+        "n": 2458,
+        "min": 19.02935000001162,
+        "mean": 24.059710303091947,
+        "max": 41.00807500000519
+      }
+    },
+    {
+      "WORK_us": 5000,
+      "start_VCD_ms": 125769.22845,
+      "stop_VCD_ms": 184894.852025,
+      "duration_ms": 59125.623575000005,
+      "MPU_intervals_ms": {
+        "n": 1734,
+        "min": 18.203049999981886,
+        "mean": 34.05926691176471,
+        "max": 41.853375000006054
+      }
+    },
+    {
+      "WORK_us": 10000,
+      "start_VCD_ms": 185644.852025,
+      "stop_VCD_ms": 244894.852025,
+      "duration_ms": 59250.0,
+      "MPU_intervals_ms": {
+        "n": 1774,
+        "min": 20.156575000000885,
+        "mean": 33.358944518038335,
+        "max": 41.84162500000093
+      }
+    },
+    {
+      "WORK_us": 20000,
+      "start_VCD_ms": 245801.214925,
+      "stop_VCD_ms": 305018.6682,
+      "duration_ms": 59217.45327500001,
+      "MPU_intervals_ms": {
+        "n": 1776,
+        "min": 20.9915500000061,
+        "mean": 33.332643538851336,
+        "max": 41.01179999997839
+      }
+    },
+    {
+      "WORK_us": 30000,
+      "start_VCD_ms": 305768.6682,
+      "stop_VCD_ms": 365018.6682,
+      "duration_ms": 59250.0,
+      "MPU_intervals_ms": {
+        "n": 1739,
+        "min": 21.04657499998575,
+        "mean": 34.0412646348476,
+        "max": 61.007225000008475
+      }
+    },
+    {
+      "WORK_us": 50000,
+      "start_VCD_ms": 365793.99745,
+      "stop_VCD_ms": 425043.99745,
+      "duration_ms": 59250.0,
+      "MPU_intervals_ms": {
+        "n": 1184,
+        "min": 38.0196499999729,
+        "mean": 49.99895834037164,
+        "max": 60.832975000026636
+      }
+    },
+    {
+      "WORK_us": 0,
+      "start_VCD_ms": 430952.479175,
+      "stop_VCD_ms": 433567.86985,
+      "duration_ms": 2615.3906750000315,
+      "MPU_intervals_ms": {
+        "n": 51,
+        "min": 40.17342499998631,
+        "mean": 49.86186323529475,
+        "max": 60.832725000043865
+      }
+    }
+  ]
+}

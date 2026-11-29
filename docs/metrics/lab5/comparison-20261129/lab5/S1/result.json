@@ -1,0 +1,73 @@
+{
+  "elf": "f288faad7412dc774fbdb25b08174c102ca5cf09ed0828da74226200ab2ee105",
+  "scenario": "S1",
+  "UART_bytes": 103468,
+  "wire_bytes": 105925,
+  "identical_prefix": 103468,
+  "comparable_bytes": 103468,
+  "wire_sha256": "c394da3bb45f7d1bafe9ba11e557cb4ee5de0f06669560852f00f2fc13b3cf3b",
+  "VCD_sha256": "934e19e71301030bec91c82bf64eabbcbf5102237baf1e756849908877b2e669",
+  "signal_window": {
+    "end_ms": 222725.603425,
+    "first_byte_ms": 23.782175,
+    "last_byte_ms": 222630.4728,
+    "MPU_rises_whole_capture": 11131,
+    "ADC_rises_whole_capture": 2228
+  },
+  "collector": {
+    "valid_interval": true,
+    "target_mcu_ms": 210000,
+    "mcu_interval_ms": 216800,
+    "data_count": 1085,
+    "max_data_gap_ms": 200,
+    "boot_count": 1,
+    "builds": [
+      "f25a3b53cee74599"
+    ],
+    "fatal": [],
+    "issues": [],
+    "store_errors": 1,
+    "persistence_pass": false,
+    "first_mcu_ms": 217,
+    "last_mcu_ms": 217017,
+    "finished_utc": "2026-11-29T07:59:43.137922+00:00",
+    "host_elapsed_s": 223.743742625,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "4498537f8789ee3689e5f89506498275db564f76924cae7dd7da2f6c1936fe4c",
+    "native_stop_required": true,
+    "vcd_validation_pending": true
+  },
+  "builds": [
+    "f25a3b53cee74599"
+  ],
+  "modes": {
+    "WAIT_BASE": 15,
+    "CALIBRATING": 5,
+    "TRAINING": 1065
+  },
+  "fatal": [],
+  "min_gap_mcu_ms": 200,
+  "max_gap_mcu_ms": 200,
+  "full_window_valid": true,
+  "registered_at": "2026-11-29T07:55:57.211435+00:00",
+  "finished_at": "2026-11-29T07:59:45.722061+00:00",
+  "artifacts": {
+    "UART": "uart.raw.gz",
+    "UART_sha256": "4498537f8789ee3689e5f89506498275db564f76924cae7dd7da2f6c1936fe4c",
+    "VCD": "capture.vcd.gz",
+    "VCD_sha256": "934e19e71301030bec91c82bf64eabbcbf5102237baf1e756849908877b2e669"
+  },
+  "attempt": "S1",
+  "input_files": {
+    "diagram.json": "b774ce5d88e965275ec247ec6fc9340ee0c2092491d57b274e071afce868edd2",
+    "firmware.elf": "f288faad7412dc774fbdb25b08174c102ca5cf09ed0828da74226200ab2ee105",
+    "firmware.hex": "fcb93c3e9849a38fca48e5c0d429d67b86578c17228b431c15986b516643c1bd",
+    "source-manifest.json": "34cd82e9260cd0bcfad11d3a6cce627e70ee0d49a0d942fd491162c3eb5b4c66",
+    "trainer-inputs.c": "f911b14aeea2ab05d8611a0117a93e35a066f15e81d7d19296f5fc28395ecef6",
+    "trainer-inputs.chip.json": "ded17629360f2a0601b51ee74cf019f783c700ede04009d9b849554aabbc08dd",
+    "trainer-inputs.chip.wasm": "7b20db171ff1413726e894a638357f05bca5af9fd2df0e1a31e21762906a011e",
+    "wokwi-api.h": "f72cbb878f7b54017b3eae0450a410905759934e00fbb508cad198951a016c57",
+    "wokwi.toml": "f076abda1a92529be5bccb64eb53538fe503ebe0604987f3aefb11fdcbb9d430"
+  },
+  "collector_sha256": "4a7dcd2fc4b9d5d5c6023543b2a8c6d7b698b0615fd7d4d1b743a817cd812743"
+}

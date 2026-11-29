@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-29",
+  "runs": {
+    "lab3": {
+      "attempt": "S2",
+      "ELF": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+      "BOOT": [
+        "a719178d9e4deaaa"
+      ],
+      "start_Kyiv": "2026-11-29T10:35:55.187662+02:00",
+      "end_Kyiv": "2026-11-29T11:36:16.628677+02:00",
+      "same_comparison_date": true,
+      "continuous_hour_verified": true,
+      "training_ms": 3600002,
+      "training_rows": 18001,
+      "max_training_gap_ms": 204,
+      "training_gap_counts_ms": {
+        "196": 27,
+        "199": 35,
+        "200": 17875,
+        "201": 35,
+        "202": 1,
+        "204": 27
+      },
+      "data_rows_in_full_capture": 18050,
+      "boot_count": 1,
+      "STORE_ERROR": 41,
+      "STORE_ERROR_in_training": 40,
+      "persistence_pass": false,
+      "UART_bytes": 1785709,
+      "VCD_matched_UART_bytes": 1785709,
+      "UART_fully_present_in_VCD": true,
+      "post_hour_FAULT": {
+        "ACK_dispatch_mcu_us": 3604140000,
+        "ACK_to_SENSOR_ERROR_ms": 51.0,
+        "ACK_to_RETRY_OK_ms": 1054.0
+      }
+    },
+    "lab4": {
+      "attempt": "S2-retry",
+      "ELF": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+      "BOOT": [
+        "a8b8c7804cecf61f"
+      ],
+      "start_Kyiv": "2026-11-29T13:16:06.447270+02:00",
+      "end_Kyiv": "2026-11-29T13:40:29.999381+02:00",
+      "same_comparison_date": true,
+      "continuous_hour_verified": false,
+      "training_ms": 1376000,
+      "training_rows": 6881,
+      "max_training_gap_ms": 202,
+      "training_gap_counts_ms": {
+        "198": 1,
+        "199": 15,
+        "200": 6848,
+        "201": 15,
+        "202": 1
+      },
+      "data_rows_in_full_capture": 6900,
+      "boot_count": 1,
+      "STORE_ERROR": 16,
+      "STORE_ERROR_in_training": 15,
+      "persistence_pass": false,
+      "UART_bytes": 687414,
+      "VCD_matched_UART_bytes": 687414,
+      "UART_fully_present_in_VCD": true,
+      "post_hour_FAULT": {}
+    },
+    "lab5": {
+      "attempt": "S2",
+      "ELF": "f288faad7412dc774fbdb25b08174c102ca5cf09ed0828da74226200ab2ee105",
+      "BOOT": [
+        "f25a3b53cee74599"
+      ],
+      "start_Kyiv": "2026-11-29T12:15:35.182650+02:00",
+      "end_Kyiv": "2026-11-29T13:15:58.252707+02:00",
+      "same_comparison_date": true,
+      "continuous_hour_verified": true,
+      "training_ms": 3600003,
+      "training_rows": 17994,
+      "max_training_gap_ms": 600,
+      "training_gap_counts_ms": {
+        "198": 1,
+        "199": 4,
+        "200": 17975,
+        "201": 7,
+        "202": 1,
+        "400": 3,
+        "600": 2
+      },
+      "data_rows_in_full_capture": 18043,
+      "boot_count": 1,
+      "STORE_ERROR": 15,
+      "STORE_ERROR_in_training": 14,
+      "persistence_pass": false,
+      "UART_bytes": 1726874,
+      "VCD_matched_UART_bytes": 1726874,
+      "UART_fully_present_in_VCD": true,
+      "post_hour_FAULT": {
+        "ACK_dispatch_mcu_us": 3604709000,
+        "ACK_to_SENSOR_ERROR_ms": 110.0,
+        "ACK_to_RETRY_OK_ms": 231.0
+      }
+    }
+  }
+}

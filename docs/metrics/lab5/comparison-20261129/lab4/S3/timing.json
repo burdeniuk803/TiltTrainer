@@ -1,0 +1,155 @@
+{
+  "uart_replay_matches": true,
+  "result": {
+    "valid_interval": false,
+    "target_mcu_ms": 250000,
+    "mcu_interval_ms": 34801,
+    "loaded_interval_ms": 29801,
+    "loaded_start_mcu_ms": 5314,
+    "target_reached_mcu_ms": null,
+    "work_confirmed": true,
+    "first_mcu_ms": 314,
+    "last_mcu_ms": 35115,
+    "max_data_gap_ms": 201,
+    "data_count_through_stop": 175,
+    "boot_count": 1,
+    "store_errors": 7,
+    "issues": [
+      "no_MCU_DATA_progress",
+      "insufficient_loaded_MCU_interval"
+    ],
+    "finish_reason": "no_MCU_DATA_progress",
+    "host_elapsed_s": 81.70891375,
+    "host_guard_s": 420,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "b9c8cc3ab7f0e82f5a6530e9854d664ea9ca7f524ac3cb326fc9d8d84d9a11fc"
+  },
+  "vcd_sha256": "a82ab702b6b3bf45f767dbbb4ac9b86f8078d84e4bdf4629a8599d67a1a4411f",
+  "window_vcd_ms": [
+    5327.36065,
+    35121.8032
+  ],
+  "native_duration_ms": 50775.32430000001,
+  "clock_span_difference_ms": -6.5574499999966065,
+  "periodic": {
+    "MPU_MARK": {
+      "rises": 1490,
+      "interval_ms": {
+        "n": 1489,
+        "min": 18.9188499999982,
+        "mean": 19.999638079247816,
+        "max": 21.020924999999806,
+        "p99": 20.105475000000297
+      },
+      "max_abs_jitter_ms": 1.0811500000017986
+    },
+    "ADC_MARK": {
+      "rises": 298,
+      "interval_ms": {
+        "n": 297,
+        "min": 98.28230000000076,
+        "mean": 100.00131355218856,
+        "max": 100.98942499999976,
+        "p99": 100.89022499999919
+      },
+      "max_abs_jitter_ms": 1.7176999999992404
+    }
+  },
+  "base_falling_edges": 5,
+  "base_pairs_vcd_ms": {
+    "n": 5,
+    "min": 30.504,
+    "mean": 30.73035,
+    "max": 30.936175,
+    "p99": 30.936175
+  },
+  "base_pairs_uart_ms": {
+    "n": 5,
+    "min": 31.0,
+    "mean": 31.0,
+    "max": 31.0,
+    "p99": 31.0
+  },
+  "base_work_overlap_vcd_ms": {
+    "n": 4,
+    "min": 30.504,
+    "mean": 30.73665625,
+    "max": 30.936175,
+    "p99": 30.936175
+  },
+  "overlap_events": [
+    {
+      "base_vcd_ms": 10340.0,
+      "accepted_vcd_ms": 10370.936175,
+      "latency_ms": 30.936175,
+      "work_start_ms": 10329.530225,
+      "work_end_ms": 10362.610349999999
+    },
+    {
+      "base_vcd_ms": 15540.0,
+      "accepted_vcd_ms": 15570.846700000002,
+      "latency_ms": 30.846700000000002,
+      "work_start_ms": 15530.421975,
+      "work_end_ms": 15550.3132
+    },
+    {
+      "base_vcd_ms": 25220.0,
+      "accepted_vcd_ms": 25250.65975,
+      "latency_ms": 30.65975,
+      "work_start_ms": 25194.239400000002,
+      "work_end_ms": 25223.148725000003
+    },
+    {
+      "base_vcd_ms": 30420.0,
+      "accepted_vcd_ms": 30450.504,
+      "latency_ms": 30.504,
+      "work_start_ms": 30406.127525000004,
+      "work_end_ms": 30425.906275
+    }
+  ],
+  "complete_work_pulse_width_ms": {
+    "n": 1300,
+    "min": 19.559825000000274,
+    "mean": 20.923382730769248,
+    "max": 35.05832499999815,
+    "p99": 31.23677499999758
+  },
+  "last_imu_scheduling_snapshot": {
+    "skip": 0,
+    "late": 0,
+    "resolution_us": 1000
+  },
+  "io_max_counters": {
+    "rx_overflow": 0,
+    "rx_overrun": 0,
+    "line_overflow": 0,
+    "tx_drop": 0,
+    "tx_peak": 402,
+    "commands": 108,
+    "edges": 7
+  },
+  "max_msp_used_B": 608,
+  "wire_command_ACK_first_byte_us": {
+    "n": 108,
+    "min": 3562.075,
+    "avg": 5730.873842592593,
+    "max": 15337.475,
+    "p99": 13445.0
+  },
+  "wire_DATA_interval_ms": {
+    "n": 174,
+    "min": 182.0527,
+    "avg": 200.00508735632184,
+    "max": 218.49795,
+    "p99": 217.96245
+  },
+  "wire_DATA_interval_loaded_ms": {
+    "n": 149,
+    "min": 182.0527000000002,
+    "mean": 199.96270167785238,
+    "max": 218.49795000000086,
+    "p99": 217.96244999999908
+  },
+  "S3_required_coverage": false,
+  "scope": "Single identified product run. Storage is evaluated independently."
+}

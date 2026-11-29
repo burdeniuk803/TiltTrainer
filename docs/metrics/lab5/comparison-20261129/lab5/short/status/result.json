@@ -1,0 +1,81 @@
+{
+  "last_data_ms": 14817,
+  "commands_sent": [
+    {
+      "observed_ms": 1617,
+      "text": "QSTAT"
+    },
+    {
+      "observed_ms": 3017,
+      "text": "TASKS"
+    },
+    {
+      "observed_ms": 4617,
+      "text": "STACK"
+    },
+    {
+      "observed_ms": 6017,
+      "text": "STATS"
+    },
+    {
+      "observed_ms": 7617,
+      "text": "STATS\nTASKS"
+    },
+    {
+      "observed_ms": 9617,
+      "text": "QSTAT"
+    },
+    {
+      "observed_ms": 11017,
+      "text": "FLASH"
+    },
+    {
+      "observed_ms": 12217,
+      "text": "LAST"
+    },
+    {
+      "observed_ms": 13017,
+      "text": "CHECK"
+    }
+  ],
+  "boot_ok": true,
+  "received": [
+    "ACK n=1 rx_us=1653000 start_us=1653000 resolution_us=1000 cmd=QSTAT",
+    "QSTAT Store=1/12 Console=4/32 Trainer=3/16 Motion=1/8 pool_sample=15 pool_line=4 lost_lines=0 msp=544",
+    "ACK n=2 rx_us=3135000 start_us=3136000 resolution_us=1000 cmd=TASKS",
+    "TASK name=Console runtime_ms=51 total_ms=3143 free_min_words=62 priority=2",
+    "TASK name=Store runtime_ms=115 total_ms=3143 free_min_words=94 priority=1",
+    "TASK name=IDLE runtime_ms=2610 total_ms=3143 free_min_words=76 priority=0",
+    "TASK name=Motion runtime_ms=323 total_ms=3143 free_min_words=97 priority=4",
+    "TASK name=Trainer runtime_ms=41 total_ms=3143 free_min_words=119 priority=3",
+    "STORE t_us=4052000 result=ERROR seq=0 resolution_us=1000",
+    "ACK n=3 rx_us=4945000 start_us=4945000 resolution_us=1000 cmd=STACK",
+    "TASK name=Console runtime_ms=83 total_ms=4950 free_min_words=62 priority=2",
+    "TASK name=Store runtime_ms=158 total_ms=4950 free_min_words=94 priority=1",
+    "TASK name=IDLE runtime_ms=4099 total_ms=4950 free_min_words=76 priority=0",
+    "TASK name=Motion runtime_ms=503 total_ms=4950 free_min_words=97 priority=4",
+    "TASK name=Trainer runtime_ms=104 total_ms=4950 free_min_words=119 priority=3",
+    "ACK n=4 rx_us=6094000 start_us=6095000 resolution_us=1000 cmd=STATS",
+    "IO rx_overflow=0 rx_overrun=0 line_overflow=0 tx_drop=0 tx_peak=627 commands=4 cmd_busy=0",
+    "STATS_END t_us=6108000 build=f25a3b53cee74599",
+    "FLASH op=1 hal=1 error=0 address=134248448 bad_words=512",
+    "ACK n=5 rx_us=7918000 start_us=7920000 resolution_us=1000 cmd=STATS",
+    "IO rx_overflow=0 rx_overrun=0 line_overflow=0 tx_drop=0 tx_peak=627 commands=5 cmd_busy=0",
+    "ACK n=6 rx_us=7919000 start_us=7925000 resolution_us=1000 cmd=TASKS",
+    "TASK name=Console runtime_ms=138 total_ms=7930 free_min_words=62 priority=2",
+    "TASK name=Store runtime_ms=161 total_ms=7930 free_min_words=88 priority=1",
+    "TASK name=IDLE runtime_ms=6556 total_ms=7930 free_min_words=76 priority=0",
+    "TASK name=Motion runtime_ms=801 total_ms=7930 free_min_words=97 priority=4",
+    "TASK name=Trainer runtime_ms=271 total_ms=7930 free_min_words=119 priority=3",
+    "STATS_END t_us=7947000 build=f25a3b53cee74599",
+    "FLASH op=1 hal=1 error=0 address=134248448 bad_words=512",
+    "ACK n=7 rx_us=9911000 start_us=9912000 resolution_us=1000 cmd=QSTAT",
+    "QSTAT Store=2/12 Console=6/32 Trainer=3/16 Motion=1/8 pool_sample=14 pool_line=4 lost_lines=0 msp=544",
+    "ACK n=8 rx_us=11078000 start_us=11080000 resolution_us=1000 cmd=FLASH",
+    "FLASH op=1 hal=1 error=0 address=134248448 bad_words=512",
+    "ACK n=9 rx_us=12336000 start_us=12340000 resolution_us=1000 cmd=LAST",
+    "LAST found=0 seq=0 time_ms=0 base_mg=0,0,0 adc=0 peak_ddeg=0 departures=0 calibrations=0 invalid=0",
+    "ACK n=10 rx_us=13086000 start_us=13087000 resolution_us=1000 cmd=CHECK",
+    "CHECK valid=0 damaged=102 seq=0"
+  ]
+}

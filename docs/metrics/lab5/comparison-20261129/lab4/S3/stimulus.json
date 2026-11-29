@@ -1,0 +1,438 @@
+[
+  {
+    "command": "WORK 20000",
+    "mcu_ms": 5114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 5114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 5314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 5514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 5714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 5914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 6114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 6515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 6715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 7115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 7315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 7514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 7915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 8314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 8515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 8714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 8915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 9115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 9315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 9515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 9714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 10115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 10315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 10514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 10915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 11114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 11515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 11715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 12115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 12315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 12715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 12915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 13314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 13514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 13714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 14115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 14314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 14514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 14715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 14914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 15316
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 15515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 15914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 16114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 16514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 16715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 17115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 17315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 17714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 17915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 18314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 18514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 18915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 19114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 19515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 19914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 20115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 20514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 20715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 21114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 21314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 21714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 21915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 22315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 22514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 22715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 22915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 23315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 23714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 23914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 24314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 24515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 24915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 25114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 25514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 25714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 26114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 26314
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 26515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 26715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 26914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 27315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 27515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 27915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 28115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 28515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 28715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 29115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 29316
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 29715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 29915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 30315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 30514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 30714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 30914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 31114
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 31514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 31914
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 32115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 32515
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 32715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 33115
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 33315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 33714
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 33915
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 34315
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 34514
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 34715
+  },
+  {
+    "command": "STATS",
+    "mcu_ms": 34915
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "disposition": "invalid_hour_transport_loss",
+  "ELF": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+  "BOOT": [
+    "a8b8c7804cecf61f"
+  ],
+  "mcu_training_ms": 2276000,
+  "training_rows": 11381,
+  "capture_data_rows": 11400,
+  "max_data_gap_ms": 202,
+  "STORE_ERROR": 26,
+  "UART_sha256": "27380d413a9283036b2b275ecd3ca9c122bec9895500bdbf3eccacffe91c808d",
+  "UART_bytes": 1139524,
+  "VCD_exported": false,
+  "final_event": {
+    "kind": "transport_error",
+    "type": "SerialException"
+  },
+  "last_dispatched_command": "SAVE",
+  "code_exit": -5,
+  "lane_released": true,
+  "retry": "lab4/S2-retry"
+}

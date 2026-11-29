@@ -1,0 +1,83 @@
+{
+  "elf": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+  "scenario": "S2",
+  "UART_bytes": 687414,
+  "wire_bytes": 687414,
+  "identical_prefix": 687414,
+  "comparable_bytes": 687414,
+  "wire_sha256": "2fc18a02e4af87a158c8a6f16a3ee349c5dd0561b5110d78bde11597a791b9c6",
+  "VCD_sha256": "57a077e6be0a1fc8abc8f4076545cfc0df3f032eafd5ea1af8abe184068b1cce",
+  "signal_window": {
+    "end_ms": 1455703.219625,
+    "first_byte_ms": 118.294925,
+    "last_byte_ms": 1380204.40745,
+    "MPU_rises_whole_capture": 72780,
+    "ADC_rises_whole_capture": 14557
+  },
+  "collector": {
+    "valid_interval": false,
+    "target_mcu_ms": 3600000,
+    "mcu_interval_ms": 1379800,
+    "data_count": 6900,
+    "max_data_gap_ms": 202,
+    "boot_count": 1,
+    "builds": [
+      "a8b8c7804cecf61f"
+    ],
+    "fatal": [],
+    "issues": [
+      "insufficient_MCU_interval",
+      "insufficient_interval_after_calibration"
+    ],
+    "store_errors": 16,
+    "persistence_pass": false,
+    "first_mcu_ms": 314,
+    "last_mcu_ms": 1380114,
+    "training_start_ms": 4114,
+    "training_interval_ms": 1376000,
+    "elf_sha256": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+    "finished_utc": "2026-11-29T11:40:26.599655+00:00",
+    "host_elapsed_s": 1457.8144642080001,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "2fc18a02e4af87a158c8a6f16a3ee349c5dd0561b5110d78bde11597a791b9c6",
+    "native_stop_required": true,
+    "vcd_validation_pending": true
+  },
+  "builds": [
+    "a8b8c7804cecf61f"
+  ],
+  "modes": {
+    "WAIT_BASE": 14,
+    "CALIBRATING": 5,
+    "TRAINING": 6881
+  },
+  "fatal": [],
+  "min_gap_mcu_ms": 198,
+  "max_gap_mcu_ms": 202,
+  "full_window_valid": false,
+  "registered_at": "2026-11-29T11:16:06.447270+00:00",
+  "finished_at": "2026-11-29T11:40:29.999381+00:00",
+  "continuous_training": false,
+  "training_rows": 6881,
+  "in_training_max_gap_ms": 202,
+  "post_window_fault": [],
+  "artifacts": {
+    "UART": "uart.raw.gz",
+    "UART_sha256": "2fc18a02e4af87a158c8a6f16a3ee349c5dd0561b5110d78bde11597a791b9c6",
+    "VCD": "capture.vcd.gz",
+    "VCD_sha256": "57a077e6be0a1fc8abc8f4076545cfc0df3f032eafd5ea1af8abe184068b1cce"
+  },
+  "attempt": "S2-retry",
+  "input_files": {
+    "diagram.json": "b774ce5d88e965275ec247ec6fc9340ee0c2092491d57b274e071afce868edd2",
+    "firmware.elf": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+    "firmware.hex": "d19a27e1daedc602cc37afa608383b6b3475985a189a6e65f60b32b66ab8b74f",
+    "source-manifest.json": "905fc17c02f8bfbd08352d400c6fb406993b6dc171564752f28da3a4e1854ace",
+    "trainer-inputs.c": "f911b14aeea2ab05d8611a0117a93e35a066f15e81d7d19296f5fc28395ecef6",
+    "trainer-inputs.chip.json": "ded17629360f2a0601b51ee74cf019f783c700ede04009d9b849554aabbc08dd",
+    "trainer-inputs.chip.wasm": "7b20db171ff1413726e894a638357f05bca5af9fd2df0e1a31e21762906a011e",
+    "wokwi-api.h": "f72cbb878f7b54017b3eae0450a410905759934e00fbb508cad198951a016c57",
+    "wokwi.toml": "f076abda1a92529be5bccb64eb53538fe503ebe0604987f3aefb11fdcbb9d430"
+  },
+  "collector_sha256": "6737bbc9a0f3b362ad6c9aa1e7ccb6805db762a82efa078bec3278efb0091700"
+}

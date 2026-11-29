@@ -1,0 +1,29 @@
+{
+  "lab3": {
+    "ELF": "48c96c899f49e43b695af2dc34c9db167800eda8ae0428f97e96748f9cc3c54d",
+    "rows": 6000,
+    "max_gap_ms": 204,
+    "STORE_ERROR": 14,
+    "from_training_start_ms": 0,
+    "through_offset_ms": 1200000,
+    "last_DATA_offset_ms": 1199802
+  },
+  "lab4": {
+    "ELF": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+    "rows": 6001,
+    "max_gap_ms": 202,
+    "STORE_ERROR": 14,
+    "from_training_start_ms": 0,
+    "through_offset_ms": 1200000,
+    "last_DATA_offset_ms": 1200000
+  },
+  "lab5": {
+    "ELF": "f288faad7412dc774fbdb25b08174c102ca5cf09ed0828da74226200ab2ee105",
+    "rows": 6001,
+    "max_gap_ms": 200,
+    "STORE_ERROR": 7,
+    "from_training_start_ms": 0,
+    "through_offset_ms": 1200000,
+    "last_DATA_offset_ms": 1200000
+  }
+}

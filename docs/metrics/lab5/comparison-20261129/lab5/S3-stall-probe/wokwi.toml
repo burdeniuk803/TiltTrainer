@@ -1,0 +1,11 @@
+[wokwi]
+gdbServerPort = 48764
+version = 1
+firmware = "firmware.hex"
+elf = "firmware.elf"
+rfc2217ServerPort = 48763
+vcdFile = "capture.vcd"
+
+[[chip]]
+name = "trainer-inputs"
+binary = "trainer-inputs.chip.wasm"

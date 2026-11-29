@@ -1,0 +1,62 @@
+[
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 1114
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 1114
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 61114
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 61114
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 121114
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 121114
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 181114
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 181114
+  },
+  {
+    "kind": "send",
+    "command": "WORK 0",
+    "mcu_observed_ms": 214114
+  },
+  {
+    "kind": "send",
+    "command": "STATS",
+    "mcu_observed_ms": 214114
+  },
+  {
+    "kind": "send",
+    "command": "TASKS",
+    "mcu_observed_ms": 214114
+  },
+  {
+    "kind": "send",
+    "command": "FLASH",
+    "mcu_observed_ms": 214114
+  }
+]

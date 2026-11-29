@@ -1,0 +1,55 @@
+{
+  "elf": "d662e98f992eef7541a199d7d0beba2c4200a9615c718b1d3b26fa6f1c760e0c",
+  "scenario": "S3",
+  "UART_bytes": 219440,
+  "wire_bytes": 219440,
+  "identical_prefix": 219440,
+  "comparable_bytes": 219440,
+  "wire_sha256": "11d5b61c07850e9ea100128a7073d99056c5cee7adeb0db372b94c029abf2f8f",
+  "VCD_sha256": "c6eb988355a9a739d4a55ab1061be788f8dd5f2ccd3f778b0d307ee9aaa33dd6",
+  "signal_window": {
+    "end_ms": 41208.1224,
+    "first_byte_ms": 118.294925,
+    "last_byte_ms": 39129.8754,
+    "MPU_rises_whole_capture": 1951,
+    "ADC_rises_whole_capture": 391
+  },
+  "collector": {
+    "valid_interval": false,
+    "target_mcu_ms": 250000,
+    "mcu_interval_ms": 38800,
+    "loaded_interval_ms": 33800,
+    "loaded_start_mcu_ms": 5314,
+    "target_reached_mcu_ms": null,
+    "work_confirmed": true,
+    "first_mcu_ms": 314,
+    "last_mcu_ms": 39114,
+    "max_data_gap_ms": 202,
+    "data_count_through_stop": 195,
+    "boot_count": 1,
+    "store_errors": 8,
+    "issues": [
+      "no_MCU_DATA_progress",
+      "insufficient_loaded_MCU_interval"
+    ],
+    "finish_reason": "no_MCU_DATA_progress",
+    "host_elapsed_s": 85.661161542,
+    "host_guard_s": 420,
+    "host_time_is_not_MCU_time": true,
+    "uart_sha256": "11d5b61c07850e9ea100128a7073d99056c5cee7adeb0db372b94c029abf2f8f"
+  },
+  "builds": [
+    "a8b8c7804cecf61f"
+  ],
+  "modes": {
+    "WAIT_BASE": 14,
+    "CALIBRATING": 40,
+    "TRAINING": 141
+  },
+  "fatal": [],
+  "min_gap_mcu_ms": 198,
+  "max_gap_mcu_ms": 202,
+  "full_window_valid": false,
+  "registered_at": "2026-11-29T08:32:40.434408+00:00",
+  "finished_at": "2026-11-29T08:34:10.676425+00:00"
+}
