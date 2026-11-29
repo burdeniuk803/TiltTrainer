@@ -147,7 +147,7 @@ static QState common(TimedActor *const me, QEvt const *const e) {
     case PULSE_SIG: {
         /* Read the current GPIO, ADC and clock once. Historical polls cannot
            reconstruct pin states that changed before the AO was scheduled. */
-        QTimeEvt_armX(&training.timer, 1U, 0U);
+        (void)QTimeEvt_rearm(&training.timer, 1U);
         uint32_t now = tt_millis();
         tt_trainer_tick(&model, now);
         if (tt_button_update(&button, HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_0) == GPIO_PIN_RESET, now)) {

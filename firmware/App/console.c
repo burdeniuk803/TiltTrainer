@@ -166,7 +166,7 @@ static QState idle(TimedActor *const me, QEvt const *const e) {
     }
     if (e->sig == PULSE_SIG || e->sig == UART_DONE_SIG) {
         if (e->sig == PULSE_SIG)
-            QTimeEvt_armX(&console.timer, 1U, 0U);
+            (void)QTimeEvt_rearm(&console.timer, 1U);
         service_rx();
         if (transmit())
             return Q_TRAN(&sending);
@@ -177,7 +177,7 @@ static QState idle(TimedActor *const me, QEvt const *const e) {
 static QState sending(TimedActor *const me, QEvt const *const e) {
     if (e->sig == PULSE_SIG || e->sig == UART_DONE_SIG) {
         if (e->sig == PULSE_SIG)
-            QTimeEvt_armX(&console.timer, 1U, 0U);
+            (void)QTimeEvt_rearm(&console.timer, 1U);
         service_rx();
         /* Each byte has been copied into TDR before the ISR advances the index.
            TXE gates the next write even when the shift register is still busy. */

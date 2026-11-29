@@ -83,7 +83,7 @@ static bool begin(void) {
 static void tick_work(void) {
     /* A delayed Store reads the current flash status once. Replaying elapsed
        polls would only put duplicate STEP events ahead of SAVE and WORK. */
-    QTimeEvt_armX(&service_timer, 1U, 0U);
+    (void)QTimeEvt_rearm(&service_timer, 1U);
     if (!work_active && work_us) {
         work_left = work_us;
         GPIOA->BSRR = GPIO_PIN_10;
